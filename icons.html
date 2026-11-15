@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker - Icon Generator</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2F5D8A">
+  <style>
+    /* CSS Custom Properties / Shared Design Tokens */
+    :root {
+      --primary: #2F5D8A;
+      --primary-hover: #264b70;
+      --accent: #3AA6A0;
+      --accent-hover: #2e8b86;
+      --income: #2E9E6B;
+      --expense: #D9534F;
+      --warning: #D9A441;
+      
+      /* Light Theme (Default) */
+      --bg: #F5F7FA;
+      --cards: #FFFFFF;
+      --text: #1F2A37;
+      --secondary: #6B7785;
+      --borders: #E5E9EF;
+      --card-shadow: 0 4px 16px rgba(31, 42, 55, 0.06);
+      --card-shadow-hover: 0 8px 24px rgba(31, 42, 55, 0.1);
+      --canvas-bg: #FFFFFF;
+      --code-bg: #EEF2F6;
+    }
+
+    [data-theme="dark"] {
+      --bg: #12161C;
+      --cards: #1B2129;
+      --text: #E6EAF0;
+      --secondary: #8D99A8;
+      --borders: #2A323C;
+      --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      --card-shadow-hover: 0 8px 30px rgba(0, 0, 0, 0.6);
+      --canvas-bg: #151A21;
+      --code-bg: #232B36;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+      font-variant-numeric: tabular-nums;
+      padding: 24px 16px 48px;
+      min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--borders);
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(47, 93, 138, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 0.85rem;
+      color: var(--secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      text-decoration: none;
+      user-select: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(47, 93, 138, 0.25);
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      box-shadow: 0 4px 12px rgba(47, 93, 138, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(58, 166, 160, 0.25);
+    }
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+      box-shadow: 0 4px 12px rgba(58, 166, 160, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: var(--cards);
+      color: var(--text);
+      border-color: var(--borders);
+    }
+    .btn-outline:hover {
+      border-color: var(--secondary);
+      background-color: var(--code-bg);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    /* Hero / Batch Download Banner */
+    .hero-banner {
+      background: var(--cards);
+      border: 1px solid var(--borders);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .hero-text p {
+      font-size: 0.875rem;
+      color: var(--secondary);
+    }
+
+    /* Main Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    /* Card Component */
+    .card {
+      background-color: var(--cards);
+      border: 1px solid var(--borders);
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      box-shadow: var(--card-shadow-hover);
+      border-color: rgba(47, 93, 138, 0.3);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .card-title-group h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title-group p {
+      font-size: 0.825rem;
+      color: var(--secondary);
+      margin-top: 4px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-primary {
+      background: rgba(47, 93, 138, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(47, 93, 138, 0.3);
+    }
+
+    .badge-accent {
+      background: rgba(58, 166, 160, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(58, 166, 160, 0.3);
+    }
+
+    /* Canvas Preview Area */
+    .preview-box {
+      background: var(--canvas-bg);
+      border: 1px dashed var(--borders);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 0;
+      transition: border-radius 0.3s ease, transform 0.3s ease, filter 0.3s ease;
+    }
+
+    /* Interactive Mask Simulation */
+    .mask-circle {
+      border-radius: 50% !important;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .mask-squircle {
+      border-radius: 22% !important;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .mask-rounded {
+      border-radius: 16% !important;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .mask-teardrop {
+      border-radius: 50% 50% 50% 12% !important;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .mask-full {
+      border-radius: 0 !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Safe Zone Guide Ring Overlay */
+    .safe-zone-overlay {
+      position: absolute;
+      top: 10%;
+      left: 10%;
+      width: 80%;
+      height: 80%;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 255, 255, 0.85);
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .safe-zone-overlay::after {
+      content: "80% SAFE ZONE";
+      position: absolute;
+      bottom: -22px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: rgba(0, 0, 0, 0.65);
+      padding: 2px 6px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .safe-zone-visible .safe-zone-overlay {
+      display: flex;
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding-top: 4px;
+    }
+
+    .segmented-control {
+      display: inline-flex;
+      background: var(--code-bg);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--borders);
+      gap: 2px;
+    }
+
+    .segmented-btn {
+      background: transparent;
+      border: none;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--secondary);
+      cursor: pointer;
+      border-radius: 7px;
+      transition: all 0.15s ease;
+    }
+    .segmented-btn:hover {
+      color: var(--text);
+    }
+    .segmented-btn.active {
+      background: var(--cards);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input {
+      accent-color: var(--accent);
+      cursor: pointer;
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Action Buttons Area */
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .button-group .btn {
+      width: 100%;
+    }
+
+    .button-subgroup {
+      display: flex;
+      gap: 8px;
+      grid-column: span 2;
+    }
+
+    .button-subgroup .btn {
+      flex: 1;
+    }
+
+    /* Manifest Spec Table Card */
+    .spec-card {
+      background: var(--cards);
+      border: 1px solid var(--borders);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 24px;
+    }
+
+    .spec-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--code-bg);
+      color: var(--secondary);
+      font-weight: 600;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--borders);
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--borders);
+      color: var(--text);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.825rem;
+      color: var(--primary);
+    }
+
+    /* Toast Notification */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 1000;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--text);
+      color: var(--bg);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideIn 0.25s ease forwards;
+      pointer-events: auto;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 0.825rem;
+      color: var(--secondary);
+      margin-top: 32px;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      .button-group {
+        grid-template-columns: 1fr;
+      }
+      .button-subgroup {
+        grid-column: span 1;
+        flex-direction: column;
+      }
+      .hero-banner {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <img src="icon.svg" alt="Spendly Icon" class="brand-icon" id="headerIcon" onerror="this.style.display='none'">
+        <div>
+          <h1 class="brand-title">Expense Tracker - Icon Generator</h1>
+          <p class="brand-subtitle">Spendly PWA Asset Exporter & Manifest Validator</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline btn-sm" id="themeToggleBtn" title="Toggle Light / Dark Mode">
+          <span id="themeIcon">🌙</span> <span id="themeText">Theme</span>
+        </button>
+        <a href="./index.html" class="btn btn-outline btn-sm">
+          ← Back to App
+        </a>
+      </div>
+    </header>
+
+    <!-- Hero / Batch Download Banner -->
+    <div class="hero-banner">
+      <div class="hero-text">
+        <h2>Export All PWA Production Assets</h2>
+        <p>Generates all 4 required PNG icons (<code>192×192</code> & <code>512×512</code> in standard and maskable formats) matching <code>manifest.webmanifest</code>.</p>
+      </div>
+      <button class="btn btn-primary" id="downloadAllBtn">
+        ⚡ Download All 4 PNG Icons
+      </button>
+    </div>
+
+    <!-- Main Grid: 2 Generator Columns -->
+    <div class="grid">
+      
+      <!-- Card 1: Standard App Icon -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h3>Standard Icon <code>icon.svg</code></h3>
+            <p>For iOS Home Screen, Desktop Taskbar, Chrome Web App, and Favicons.</p>
+          </div>
+          <span class="badge badge-primary">purpose: any</span>
+        </div>
+
+        <!-- Preview Box -->
+        <div class="preview-box">
+          <div class="canvas-wrapper" id="stdWrapper">
+            <canvas id="canvasStd" width="512" height="512" style="width: 180px; height: 180px;"></canvas>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-bar">
+          <div class="segmented-control" id="stdScaleControls">
+            <button class="segmented-btn" data-size="64">64px</button>
+            <button class="segmented-btn" data-size="128">128px</button>
+            <button class="segmented-btn active" data-size="180">180px</button>
+            <button class="segmented-btn" data-size="240">240px</button>
+          </div>
+          <span style="font-size: 0.8rem; color: var(--secondary);">Format: 32-bit PNG</span>
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-group">
+          <button class="btn btn-primary" id="btnDlStd192">
+            📥 Download icon-192.png
+          </button>
+          <button class="btn btn-primary" id="btnDlStd512">
+            📥 Download icon-512.png
+          </button>
+          <div class="button-subgroup">
+            <button class="btn btn-outline" id="btnDlStdSvg">
+              📄 Download icon.svg
+            </button>
+            <button class="btn btn-outline" id="btnCopyStdSvg">
+              📋 Copy SVG
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Maskable App Icon -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title-group">
+            <h3>Maskable Icon <code>icon-maskable.svg</code></h3>
+            <p>Optimized for Android adaptive icons with 80% safe zone padding.</p>
+          </div>
+          <span class="badge badge-accent">purpose: maskable</span>
+        </div>
+
+        <!-- Preview Box -->
+        <div class="preview-box">
+          <div class="canvas-wrapper mask-full" id="maskableWrapper">
+            <canvas id="canvasMaskable" width="512" height="512" style="width: 180px; height: 180px;"></canvas>
+            <div class="safe-zone-overlay" id="safeZoneGuide"></div>
+          </div>
+        </div>
+
+        <!-- Controls: Android Mask Simulator -->
+        <div class="controls-bar">
+          <div class="segmented-control" id="maskShapeControls">
+            <button class="segmented-btn active" data-mask="mask-full" title="No Mask">Full</button>
+            <button class="segmented-btn" data-mask="mask-circle" title="Pixel / Android Circle">Circle</button>
+            <button class="segmented-btn" data-mask="mask-squircle" title="Samsung OneUI Squircle">Squircle</button>
+            <button class="segmented-btn" data-mask="mask-rounded" title="Rounded Square">Rounded</button>
+            <button class="segmented-btn" data-mask="mask-teardrop" title="Teardrop">Teardrop</button>
+          </div>
+
+          <label class="toggle-label" title="Visualize the inner 80% boundary guaranteed to remain visible on all Android devices">
+            <input type="checkbox" id="toggleSafeZone">
+            <span>80% Safe Zone</span>
+          </label>
+        </div>
+
+        <!-- Buttons -->
+        <div class="button-group">
+          <button class="btn btn-accent" id="btnDlMask192">
+            📥 Download icon-maskable-192.png
+          </button>
+          <button class="btn btn-accent" id="btnDlMask512">
+            📥 Download icon-maskable-512.png
+          </button>
+          <div class="button-subgroup">
+            <button class="btn btn-outline" id="btnDlMaskSvg">
+              📄 Download icon-maskable.svg
+            </button>
+            <button class="btn btn-outline" id="btnCopyMaskSvg">
+              📋 Copy SVG
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Manifest Verification & Reference Spec -->
+    <div class="spec-card">
+      <h3>📋 PWA Manifest Icon Reference (<code>manifest.webmanifest</code>)</h3>
+      <p style="font-size: 0.85rem; color: var(--secondary);">
+        Ensure all 4 exported PNG icons are placed alongside <code>manifest.webmanifest</code> in the project root directory.
+      </p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>File Name</th>
+              <th>Dimensions</th>
+              <th>Purpose</th>
+              <th>Format</th>
+              <th>Target System</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>icon.svg</code></td>
+              <td>512×512 (Vector)</td>
+              <td><span class="badge badge-primary">any</span></td>
+              <td>image/svg+xml</td>
+              <td>Modern Browsers, Safari, PWA vector support</td>
+            </tr>
+            <tr>
+              <td><code>icon-192.png</code></td>
+              <td>192×192</td>
+              <td><span class="badge badge-primary">any</span></td>
+              <td>image/png</td>
+              <td>Standard Android Home Screen, Chrome PWA</td>
+            </tr>
+            <tr>
+              <td><code>icon-512.png</code></td>
+              <td>512×512</td>
+              <td><span class="badge badge-primary">any</span></td>
+              <td>image/png</td>
+              <td>PWA Splash Screen, Windows Taskbar, App Store</td>
+            </tr>
+            <tr>
+              <td><code>icon-maskable.svg</code></td>
+              <td>512×512 (Vector)</td>
+              <td><span class="badge badge-accent">maskable</span></td>
+              <td>image/svg+xml</td>
+              <td>Adaptive Android Vector Icon</td>
+            </tr>
+            <tr>
+              <td><code>icon-maskable-192.png</code></td>
+              <td>192×192</td>
+              <td><span class="badge badge-accent">maskable</span></td>
+              <td>image/png</td>
+              <td>Android 8+ Adaptive Icon (Circle, Squircle, etc.)</td>
+            </tr>
+            <tr>
+              <td><code>icon-maskable-512.png</code></td>
+              <td>512×512</td>
+              <td><span class="badge badge-accent">maskable</span></td>
+              <td>image/png</td>
+              <td>High-DPI Android Adaptive Launcher Icon</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer>
+      <p>Spendly Expense Tracker &bull; Built with offline-first standards &bull; <a href="./manifest.webmanifest" target="_blank">View manifest.webmanifest</a></p>
+    </footer>
+  </div>
+
+  <script>
+    // --- Embedded SVG Raw Strings (Fail-safe for file:// protocol without local server) ---
+    const SVG_STD_CONTENT = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="104" fill="#2F5D8A"/>
+  <g id="spendly-artwork">
+    <rect x="138" y="112" width="236" height="148" rx="18" fill="#3AA6A0"/>
+    <rect x="166" y="142" width="36" height="28" rx="6" fill="#FFFFFF"/>
+    <line x1="184" y1="142" x2="184" y2="170" stroke="#3AA6A0" stroke-width="2"/>
+    <line x1="166" y1="156" x2="202" y2="156" stroke="#3AA6A0" stroke-width="2"/>
+    <rect x="178" y="150" width="12" height="12" rx="2" fill="#FFFFFF" stroke="#3AA6A0" stroke-width="2"/>
+    <rect x="274" y="160" width="14" height="22" rx="4" fill="#FFFFFF"/>
+    <rect x="296" y="146" width="14" height="36" rx="4" fill="#FFFFFF"/>
+    <rect x="318" y="130" width="14" height="52" rx="4" fill="#FFFFFF"/>
+    <rect x="102" y="188" width="308" height="204" rx="28" fill="#FFFFFF"/>
+    <path d="M 134 238 Q 256 254 378 238" stroke="#2F5D8A" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.18"/>
+    <path d="M 326 262 L 410 262 L 410 320 L 326 320 C 310 320 297 307 297 291 C 297 275 310 262 326 262 Z" fill="#2F5D8A"/>
+    <circle cx="336" cy="291" r="16" fill="#3AA6A0"/>
+    <circle cx="336" cy="291" r="6" fill="#FFFFFF"/>
+  </g>
+</svg>`;
+
+    const SVG_MASK_CONTENT = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#2F5D8A"/>
+  <g id="spendly-artwork-maskable" transform="translate(256, 256) scale(0.78) translate(-256, -252)">
+    <rect x="138" y="112" width="236" height="148" rx="18" fill="#3AA6A0"/>
+    <rect x="166" y="142" width="36" height="28" rx="6" fill="#FFFFFF"/>
+    <line x1="184" y1="142" x2="184" y2="170" stroke="#3AA6A0" stroke-width="2"/>
+    <line x1="166" y1="156" x2="202" y2="156" stroke="#3AA6A0" stroke-width="2"/>
+    <rect x="178" y="150" width="12" height="12" rx="2" fill="#FFFFFF" stroke="#3AA6A0" stroke-width="2"/>
+    <rect x="274" y="160" width="14" height="22" rx="4" fill="#FFFFFF"/>
+    <rect x="296" y="146" width="14" height="36" rx="4" fill="#FFFFFF"/>
+    <rect x="318" y="130" width="14" height="52" rx="4" fill="#FFFFFF"/>
+    <rect x="102" y="188" width="308" height="204" rx="28" fill="#FFFFFF"/>
+    <path d="M 134 238 Q 256 254 378 238" stroke="#2F5D8A" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.18"/>
+    <path d="M 326 262 L 410 262 L 410 320 L 326 320 C 310 320 297 307 297 291 C 297 275 310 262 326 262 Z" fill="#2F5D8A"/>
+    <circle cx="336" cy="291" r="16" fill="#3AA6A0"/>
+    <circle cx="336" cy="291" r="6" fill="#FFFFFF"/>
+  </g>
+</svg>`;
+
+    let liveStdSvg = SVG_STD_CONTENT;
+    let liveMaskSvg = SVG_MASK_CONTENT;
+
+    // Toast helper
+    function showToast(message, icon = "✅") {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `<span>${icon}</span> <span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    // Helper: load SVG content into an Image element
+    function loadSvgImage(svgText) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        // Using utf-8 encoded data URI avoids cross-origin tainting on canvas
+        const dataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgText);
+        img.onload = () => resolve(img);
+        img.onerror = (e) => reject(new Error('Failed to render SVG onto image: ' + e));
+        img.src = dataUri;
+      });
+    }
+
+    // Helper: render SVG string onto a canvas at target size
+    async function renderToCanvas(canvas, svgText, size) {
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, size, size);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      const img = await loadSvgImage(svgText);
+      ctx.drawImage(img, 0, 0, size, size);
+    }
+
+    // Helper: rasterize SVG to PNG Blob and trigger download
+    async function downloadPngFromSvg(svgText, size, filename) {
+      try {
+        const offCanvas = document.createElement('canvas');
+        offCanvas.width = size;
+        offCanvas.height = size;
+        const ctx = offCanvas.getContext('2d');
+        ctx.clearRect(0, 0, size, size);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        const img = await loadSvgImage(svgText);
+        ctx.drawImage(img, 0, 0, size, size);
+
+        // Convert canvas to Blob
+        offCanvas.toBlob((blob) => {
+          if (!blob) {
+            showToast('Canvas export failed', '❌');
+            return;
+          }
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+          showToast(`Downloaded ${filename} (${size}×${size})`);
+        }, 'image/png');
+      } catch (err) {
+        console.error(err);
+        showToast('Error generating PNG: ' + err.message, '❌');
+      }
+    }
+
+    // Download text file as SVG
+    function downloadSvgFile(svgText, filename) {
+      const blob = new Blob([svgText], { type: 'image/svg+xml;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+      showToast(`Downloaded ${filename}`);
+    }
+
+    // Copy to clipboard
+    async function copyToClipboard(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`Copied ${label} to clipboard!`);
+      } catch (e) {
+        showToast('Failed to copy to clipboard', '⚠️');
+      }
+    }
+
+    // Initialize application
+    async function init() {
+      // 1. Try to fetch external icon files if hosted over http/https
+      try {
+        const r1 = await fetch('icon.svg');
+        if (r1.ok) {
+          liveStdSvg = await r1.text();
+        }
+      } catch (e) {
+        // Fall back to embedded SVG
+      }
+
+      try {
+        const r2 = await fetch('icon-maskable.svg');
+        if (r2.ok) {
+          liveMaskSvg = await r2.text();
+        }
+      } catch (e) {
+        // Fall back to embedded SVG
+      }
+
+      // 2. Render initial canvases
+      const canvasStd = document.getElementById('canvasStd');
+      const canvasMaskable = document.getElementById('canvasMaskable');
+
+      await renderToCanvas(canvasStd, liveStdSvg, 512);
+      await renderToCanvas(canvasMaskable, liveMaskSvg, 512);
+
+      // 3. Attach Download Buttons for Standard Icon
+      document.getElementById('btnDlStd192').addEventListener('click', () => {
+        downloadPngFromSvg(liveStdSvg, 192, 'icon-192.png');
+      });
+
+      document.getElementById('btnDlStd512').addEventListener('click', () => {
+        downloadPngFromSvg(liveStdSvg, 512, 'icon-512.png');
+      });
+
+      document.getElementById('btnDlStdSvg').addEventListener('click', () => {
+        downloadSvgFile(liveStdSvg, 'icon.svg');
+      });
+
+      document.getElementById('btnCopyStdSvg').addEventListener('click', () => {
+        copyToClipboard(liveStdSvg, 'icon.svg');
+      });
+
+      // 4. Attach Download Buttons for Maskable Icon
+      document.getElementById('btnDlMask192').addEventListener('click', () => {
+        downloadPngFromSvg(liveMaskSvg, 192, 'icon-maskable-192.png');
+      });
+
+      document.getElementById('btnDlMask512').addEventListener('click', () => {
+        downloadPngFromSvg(liveMaskSvg, 512, 'icon-maskable-512.png');
+      });
+
+      document.getElementById('btnDlMaskSvg').addEventListener('click', () => {
+        downloadSvgFile(liveMaskSvg, 'icon-maskable.svg');
+      });
+
+      document.getElementById('btnCopyMaskSvg').addEventListener('click', () => {
+        copyToClipboard(liveMaskSvg, 'icon-maskable.svg');
+      });
+
+      // 5. Batch Download All 4 PNGs
+      document.getElementById('downloadAllBtn').addEventListener('click', async () => {
+        showToast('Generating all 4 PWA icon files...', '⏳');
+        await downloadPngFromSvg(liveStdSvg, 192, 'icon-192.png');
+        await new Promise(r => setTimeout(r, 400));
+        await downloadPngFromSvg(liveStdSvg, 512, 'icon-512.png');
+        await new Promise(r => setTimeout(r, 400));
+        await downloadPngFromSvg(liveMaskSvg, 192, 'icon-maskable-192.png');
+        await new Promise(r => setTimeout(r, 400));
+        await downloadPngFromSvg(liveMaskSvg, 512, 'icon-maskable-512.png');
+      });
+
+      // 6. Interactive Size Preview for Standard Icon
+      document.querySelectorAll('#stdScaleControls .segmented-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          document.querySelectorAll('#stdScaleControls .segmented-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const size = btn.getAttribute('data-size');
+          canvasStd.style.width = size + 'px';
+          canvasStd.style.height = size + 'px';
+        });
+      });
+
+      // 7. Interactive Mask Selector for Maskable Icon
+      document.querySelectorAll('#maskShapeControls .segmented-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          document.querySelectorAll('#maskShapeControls .segmented-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const maskClass = btn.getAttribute('data-mask');
+          const wrapper = document.getElementById('maskableWrapper');
+          wrapper.className = 'canvas-wrapper ' + maskClass;
+        });
+      });
+
+      // 8. Safe Zone Overlay Toggle
+      const toggleSafeZone = document.getElementById('toggleSafeZone');
+      toggleSafeZone.addEventListener('change', (e) => {
+        const wrapper = document.getElementById('maskableWrapper');
+        if (e.target.checked) {
+          wrapper.classList.add('safe-zone-visible');
+        } else {
+          wrapper.classList.remove('safe-zone-visible');
+        }
+      });
+
+      // 9. Light / Dark Theme Toggle
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeText = document.getElementById('themeText');
+
+      function setTheme(isDark) {
+        if (isDark) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          themeIcon.textContent = '☀️';
+          themeText.textContent = 'Light';
+          localStorage.setItem('spendly_theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          themeIcon.textContent = '🌙';
+          themeText.textContent = 'Dark';
+          localStorage.setItem('spendly_theme', 'light');
+        }
+      }
+
+      // Check saved or system preference
+      const savedTheme = localStorage.getItem('spendly_theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        setTheme(true);
+      } else {
+        setTheme(false);
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        const isCurrentDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        setTheme(!isCurrentDark);
+      });
+    }
+
+    // Start on DOM ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
