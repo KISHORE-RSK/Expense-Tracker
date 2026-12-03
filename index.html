@@ -10,7 +10,6 @@
   <title>Expense Tracker</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
 
   <style>
     /* ==========================================================================
@@ -1635,6 +1634,333 @@
     .toast-action-btn:hover {
       text-decoration: underline;
     }
+
+    /* ==========================================================================
+       NEW & UPDATED COMPONENTS (WALLETS, BAR GRAPH, DEBTS, NOTES, SVG CHARTS)
+       ========================================================================== */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .icon-btn-badged {
+      position: relative;
+    }
+
+    .bell-badge-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 9999px;
+      background: var(--expense);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      border: 2px solid var(--bg);
+    }
+
+    .bell-badge-dot.visible {
+      display: flex;
+    }
+
+    /* Organic SVG category icon */
+    .cat-svg-icon {
+      width: 1em;
+      height: 1em;
+      display: inline-block;
+      vertical-align: -0.15em;
+      flex-shrink: 0;
+    }
+
+    /* Wallets & Apps 2x2 Grid */
+    .wallets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .wallet-tile {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color var(--transition), transform var(--transition);
+      min-height: 74px;
+    }
+
+    .wallet-tile:hover {
+      border-color: var(--accent);
+    }
+
+    .wallet-tile:active {
+      transform: scale(0.98);
+    }
+
+    .wallet-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .wallet-tile-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .wallet-tile-balance {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .wallet-tile-balance.negative {
+      color: var(--expense);
+    }
+
+    .wallet-tile-balance.positive {
+      color: var(--text);
+    }
+
+    /* Home Category Percentage Bar Chart & Reports SVG Charts */
+    .svg-chart-wrap {
+      position: relative;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .svg-chart-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .svg-chart-tooltip {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: var(--text);
+      color: var(--card);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 150ms ease;
+      z-index: 10;
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+    }
+
+    .svg-chart-tooltip.show {
+      opacity: 1;
+    }
+
+    .chart-legend-inline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .chart-legend-inline-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chart-legend-square {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Borrowed & Lent Card */
+    .debt-subsection {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .debt-subsection + .debt-subsection {
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .debt-sub-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+    }
+
+    .debt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .debt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .debt-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .debt-person {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .debt-meta {
+      font-size: 11px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .debt-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .debt-amount {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .debt-amount.borrowed {
+      color: var(--expense);
+    }
+
+    .debt-amount.given {
+      color: var(--income);
+    }
+
+    .debt-empty-mini {
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding: 6px 2px;
+    }
+
+    /* Notes / Due Date Reminders Sheet */
+    .note-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .note-row.done {
+      opacity: 0.6;
+    }
+
+    .note-row.done .note-title {
+      text-decoration: line-through;
+    }
+
+    .note-check {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .note-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .note-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .note-due-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      width: fit-content;
+      background: var(--border);
+      color: var(--text-secondary);
+    }
+
+    .note-due-pill.overdue {
+      background: var(--expense-bg);
+      color: var(--expense);
+    }
+
+    .note-due-pill.today {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    .note-due-pill.upcoming {
+      background: rgba(58, 166, 160, 0.14);
+      color: var(--accent);
+    }
   </style>
 </head>
 <body>
@@ -1668,7 +1994,13 @@
             <span id="home-month-display" class="month-label">November 2026</span>
             <button id="btn-home-next-month" class="month-nav-btn" aria-label="Next month">›</button>
           </div>
-          <button id="btn-open-settings" class="icon-btn" aria-label="Open Settings">⚙️</button>
+          <div class="header-actions">
+            <button id="btn-open-notes" class="icon-btn icon-btn-badged" aria-label="Notes and Due Dates">
+              🔔
+              <span id="notes-bell-badge" class="bell-badge-dot"></span>
+            </button>
+            <button id="btn-open-settings" class="icon-btn" aria-label="Open Settings">⚙️</button>
+          </div>
         </header>
 
         <!-- Balance Card (Deep Blue) -->
@@ -1697,7 +2029,7 @@
             </span>
           </div>
           <div class="stat-card">
-            <span class="stat-label">Daily Avg Spend</span>
+            <span class="stat-label">Daily Avg Spend <span style="font-size: 10px; opacity: 0.8;">(excl. fixed)</span></span>
             <span id="home-daily-avg" class="stat-val tabular-nums">₹0.00</span>
             <span id="home-daily-avg-change" class="stat-change neutral">
               <span>—</span> vs last month
@@ -1705,54 +2037,57 @@
           </div>
         </div>
 
-        <!-- Spending by Category Card (Donut Chart) -->
+        <!-- Wallets & Apps Card (Cash, UPI, GP Lite, PE Lite) -->
+        <div class="card" id="home-wallets-card">
+          <div class="card-title">
+            <span>Wallets &amp; Apps</span>
+            <span class="card-subtitle">Tap to adjust balance</span>
+          </div>
+          <div id="home-wallets-grid" class="wallets-grid"></div>
+        </div>
+
+        <!-- Spending by Category Card (Percentage Bar Chart) -->
         <div class="card">
           <div class="card-title">
             <span>Spending by Category</span>
+            <span class="card-subtitle">% of month spend</span>
           </div>
-          <div id="home-donut-wrapper">
-            <div class="donut-container">
-              <canvas id="home-donut-chart"></canvas>
+          <div id="home-cat-bar-wrapper">
+            <div class="svg-chart-wrap" id="home-cat-bar-svg-wrap">
+              <div id="home-cat-bar-tooltip" class="svg-chart-tooltip"></div>
             </div>
             <div id="home-category-legend" class="category-legend-list"></div>
           </div>
-          <div id="home-donut-empty" class="empty-state" style="display: none;">
+          <div id="home-cat-bar-empty" class="empty-state" style="display: none;">
             <div class="empty-icon">📊</div>
             <h3>No expenses this month</h3>
             <p>Transactions you add will appear here grouped by category.</p>
           </div>
         </div>
 
-        <!-- Budgets Overview Card -->
-        <div class="card">
+        <!-- Borrowed & Lent Card (Persists across months) -->
+        <div class="card" id="home-debts-card">
           <div class="card-title">
-            <span>Budgets Overview</span>
-            <button id="btn-home-view-budgets" class="btn btn-outline" style="height: 32px; padding: 0 10px; font-size: 12px;">View All</button>
+            <span>Borrowed &amp; Lent</span>
+            <button id="btn-add-debt" class="btn btn-outline" style="height: 32px; padding: 0 10px; font-size: 12px;">+ Add</button>
           </div>
-          <!-- Alert banner if any budget >= 80% -->
-          <div id="home-budget-alert-banner" class="alert-banner" style="display: none;">
-            <span>⚠️</span>
-            <span id="home-budget-alert-text">Attention: You are nearing a spending limit!</span>
-          </div>
-          <div id="home-top-budgets-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
-          <div id="home-budget-empty" class="empty-state" style="display: none;">
-            <div class="empty-icon">🎯</div>
-            <h3>No budgets configured</h3>
-            <p>Set spending targets to keep your expenses under control.</p>
-          </div>
-        </div>
 
-        <!-- Recent Transactions Card -->
-        <div class="card">
-          <div class="card-title">
-            <span>Recent Transactions</span>
-            <button id="btn-home-see-all-tx" class="btn btn-outline" style="height: 32px; padding: 0 10px; font-size: 12px;">See all</button>
+          <!-- Subsection 1: Borrowed (Red) -->
+          <div class="debt-subsection">
+            <div class="debt-sub-header">
+              <span>Borrowed (I Owe)</span>
+              <span id="home-debts-borrowed-total" class="tabular-nums" style="color: var(--expense);">₹0.00</span>
+            </div>
+            <div id="home-debts-borrowed-list" class="debt-list"></div>
           </div>
-          <div id="home-recent-tx-list" class="tx-item-list"></div>
-          <div id="home-recent-tx-empty" class="empty-state" style="display: none;">
-            <div class="empty-icon">📝</div>
-            <h3>No transactions yet</h3>
-            <p>Tap the + button below to log your first transaction.</p>
+
+          <!-- Subsection 2: Given (Green) -->
+          <div class="debt-subsection">
+            <div class="debt-sub-header">
+              <span>Given (Owed to Me)</span>
+              <span id="home-debts-given-total" class="tabular-nums" style="color: var(--income);">₹0.00</span>
+            </div>
+            <div id="home-debts-given-list" class="debt-list"></div>
           </div>
         </div>
       </section>
@@ -1834,18 +2169,18 @@
           </div>
         </div>
 
-        <!-- Category Budgets Section -->
+        <!-- Category Breakdown vs Overall Monthly Budget (Sorted by Highest Spend) -->
         <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 4px;">
-          <h2 style="font-size: 16px; font-weight: 700; color: var(--text);">Category Budgets</h2>
-          <span class="card-subtitle">Tap a row to edit</span>
+          <h2 style="font-size: 16px; font-weight: 700; color: var(--text);">Category Share of Budget</h2>
+          <span class="card-subtitle">Most spent first</span>
         </div>
 
-        <div id="budgets-category-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        <div id="budgets-category-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
 
         <div id="budgets-empty-state" class="empty-state" style="display: none;">
           <div class="empty-icon">🎯</div>
-          <h3>Set your first budget</h3>
-          <p>Create spending limits for your frequent categories to keep your expenses on track.</p>
+          <h3>Set your monthly budget</h3>
+          <p>Set an overall monthly budget to compare how much each category uses of your limit.</p>
           <button id="btn-budget-empty-set" class="btn btn-primary" style="margin-top: 8px;">Set Monthly Budget</button>
         </div>
       </section>
@@ -1892,7 +2227,7 @@
           <div class="report-stat-box">
             <span class="report-stat-label">Avg Daily Spend</span>
             <span id="report-stat-daily-avg" class="report-stat-val tabular-nums">₹0.00</span>
-            <span class="report-stat-sub">selected month</span>
+            <span class="report-stat-sub">excl. fixed &amp; others</span>
           </div>
           <div class="report-stat-box">
             <span class="report-stat-label">Biggest Expense</span>
@@ -1906,8 +2241,12 @@
           <div class="card-title">
             <span>6-Month Trend (Income vs Expense)</span>
           </div>
-          <div class="chart-container-rel">
-            <canvas id="reports-bar-chart"></canvas>
+          <div class="chart-legend-inline" id="reports-bar-legend">
+            <span class="chart-legend-inline-item"><span class="chart-legend-square" style="background: var(--income);"></span>Income</span>
+            <span class="chart-legend-inline-item"><span class="chart-legend-square" style="background: var(--expense);"></span>Expense</span>
+          </div>
+          <div class="svg-chart-wrap" id="reports-bar-svg-wrap">
+            <div id="reports-bar-tooltip" class="svg-chart-tooltip"></div>
           </div>
           <div id="reports-bar-empty" class="empty-state" style="display: none; padding: 20px 0;">
             <p>Not enough data for this chart yet. Start recording your expenses to see 6-month trends.</p>
@@ -1918,9 +2257,10 @@
         <div class="chart-card">
           <div class="card-title">
             <span>Daily Spending Trend</span>
+            <span class="card-subtitle">Selected month</span>
           </div>
-          <div class="chart-container-rel">
-            <canvas id="reports-line-chart"></canvas>
+          <div class="svg-chart-wrap" id="reports-line-svg-wrap">
+            <div id="reports-line-tooltip" class="svg-chart-tooltip"></div>
           </div>
           <div id="reports-line-empty" class="empty-state" style="display: none; padding: 20px 0;">
             <p>No spending recorded in this month.</p>
@@ -2044,7 +2384,7 @@
 
         <!-- App Info -->
         <div style="text-align: center; color: var(--text-secondary); font-size: 12px; padding: 12px 0;">
-          <div>Expense Tracker v1.0.0</div>
+          <div>Expense Tracker v1.1.0</div>
           <div>Offline First PWA • Built with vanilla web standards</div>
         </div>
 
@@ -2105,9 +2445,9 @@
           <label>Payment Method</label>
           <div class="method-chips-row" id="tx-method-chips">
             <button type="button" data-method="cash" class="method-chip selected">💵 Cash</button>
-            <button type="button" data-method="card" class="method-chip">💳 Card</button>
             <button type="button" data-method="upi" class="method-chip">📱 UPI</button>
-            <button type="button" data-method="bank" class="method-chip">🏦 Bank</button>
+            <button type="button" data-method="gp_lite" class="method-chip">⚡ GP Lite</button>
+            <button type="button" data-method="pe_lite" class="method-chip">🟣 PE Lite</button>
           </div>
         </div>
 
@@ -2157,9 +2497,9 @@
           <select id="filter-method-select" class="form-control">
             <option value="all">All Methods</option>
             <option value="cash">Cash 💵</option>
-            <option value="card">Card 💳</option>
             <option value="upi">UPI 📱</option>
-            <option value="bank">Bank 🏦</option>
+            <option value="gp_lite">GP Lite ⚡</option>
+            <option value="pe_lite">PE Lite 🟣</option>
           </select>
         </div>
 
@@ -2241,6 +2581,138 @@
       <div class="sheet-footer" style="display: flex; gap: 8px;">
         <button id="btn-remove-budget" class="btn btn-danger-outline" style="flex: 1; display: none;">Remove</button>
         <button id="btn-save-budget" class="btn btn-primary" style="flex: 2;">Save Budget</button>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         BOTTOM SHEET: UPDATE WALLET / APP BALANCE (#sheet-wallet)
+         ====================================================================== -->
+    <div id="sheet-wallet-backdrop" class="sheet-backdrop"></div>
+    <div id="sheet-wallet" class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-wallet-title">
+      <div class="sheet-drag-handle"></div>
+      <div class="sheet-header">
+        <h2 id="sheet-wallet-title" class="sheet-title">Update Wallet Balance</h2>
+        <button id="btn-close-wallet-sheet" class="icon-btn" aria-label="Close wallet form">✕</button>
+      </div>
+
+      <div class="sheet-scroll-body">
+        <div class="card" style="background: var(--bg);">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span id="sheet-wallet-icon" style="font-size: 26px;">📱</span>
+            <div>
+              <div id="sheet-wallet-name" style="font-weight: 700; font-size: 15px;">UPI</div>
+              <div id="sheet-wallet-tx-summary" style="font-size: 12px; color: var(--text-secondary);">Net from transactions: ₹0.00</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="wallet-balance-input">Current Available Balance *</label>
+          <div class="amount-input-box">
+            <span id="wallet-currency-prefix" class="amount-currency-sym">₹</span>
+            <input type="number" id="wallet-balance-input" class="amount-field tabular-nums" step="0.01" inputmode="decimal" placeholder="0.00">
+          </div>
+          <span style="font-size: 12px; color: var(--text-secondary);">
+            Set how much money you currently have in this app. Future income and expenses using this method will automatically add or deduct from it.
+          </span>
+          <span id="wallet-balance-error" class="field-error">Please enter a valid amount (0 or more).</span>
+        </div>
+      </div>
+
+      <div class="sheet-footer" style="display: flex; gap: 8px;">
+        <button id="btn-reset-wallet" class="btn btn-secondary" style="flex: 1;">Reset Offset</button>
+        <button id="btn-save-wallet" class="btn btn-primary" style="flex: 2;">Save Balance</button>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         BOTTOM SHEET: ADD / EDIT BORROWED & LENT (#sheet-debt)
+         ====================================================================== -->
+    <div id="sheet-debt-backdrop" class="sheet-backdrop"></div>
+    <div id="sheet-debt" class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-debt-title">
+      <div class="sheet-drag-handle"></div>
+      <div class="sheet-header">
+        <h2 id="sheet-debt-title" class="sheet-title">Add Borrowed / Given</h2>
+        <div style="display: flex; align-items: center; gap: 4px;">
+          <button id="btn-sheet-debt-delete" class="icon-btn" aria-label="Delete entry" style="display: none; color: var(--expense);">🗑️</button>
+          <button id="btn-close-debt-sheet" class="icon-btn" aria-label="Close form">✕</button>
+        </div>
+      </div>
+
+      <div class="sheet-scroll-body">
+        <div class="segmented-control" id="debt-type-toggle">
+          <button type="button" data-debt-type="borrowed" class="active">Borrowed (I Owe)</button>
+          <button type="button" data-debt-type="given">Given (Owed to Me)</button>
+        </div>
+
+        <div class="form-group">
+          <label for="debt-person-input">Person / Name *</label>
+          <input type="text" id="debt-person-input" class="form-control" placeholder="e.g. Rahul, Mom, Roommate..." maxlength="50">
+          <span id="debt-person-error" class="field-error">Please enter a person or title.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="debt-amount-input">Amount *</label>
+          <div class="amount-input-box">
+            <span id="debt-currency-prefix" class="amount-currency-sym">₹</span>
+            <input type="number" id="debt-amount-input" class="amount-field tabular-nums" step="0.01" min="0.01" inputmode="decimal" placeholder="0.00">
+          </div>
+          <span id="debt-amount-error" class="field-error">Please enter a valid amount greater than 0.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="debt-date-input">Date</label>
+          <input type="date" id="debt-date-input" class="form-control">
+        </div>
+
+        <div class="form-group">
+          <label for="debt-note-input">Note (optional)</label>
+          <input type="text" id="debt-note-input" class="form-control" placeholder="e.g. Dinner split, return next week..." maxlength="100">
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <button id="btn-save-debt" class="btn btn-primary btn-block">Save Entry</button>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         BOTTOM SHEET: NOTES & DUE DATES (#sheet-notes)
+         ====================================================================== -->
+    <div id="sheet-notes-backdrop" class="sheet-backdrop"></div>
+    <div id="sheet-notes" class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-notes-title">
+      <div class="sheet-drag-handle"></div>
+      <div class="sheet-header">
+        <h2 id="sheet-notes-title" class="sheet-title">🔔 Reminders &amp; Notes</h2>
+        <button id="btn-close-notes-sheet" class="icon-btn" aria-label="Close notes">✕</button>
+      </div>
+
+      <div class="sheet-scroll-body">
+        <!-- Add / Edit Note Form -->
+        <div class="card" style="background: var(--bg);">
+          <div id="note-form-heading" style="font-size: 13px; font-weight: 700; color: var(--text);">Add Reminder / Due Date</div>
+          <div class="form-group">
+            <label for="note-text-input">Note *</label>
+            <input type="text" id="note-text-input" class="form-control" placeholder="e.g. Pay electricity bill, Wi-Fi recharge..." maxlength="120">
+            <span id="note-text-error" class="field-error">Please write a short note.</span>
+          </div>
+          <div class="form-group">
+            <label for="note-due-input">Due Date (optional)</label>
+            <input type="date" id="note-due-input" class="form-control">
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" id="btn-cancel-edit-note" class="btn btn-secondary" style="flex: 1; display: none;">Cancel</button>
+            <button type="button" id="btn-save-note" class="btn btn-primary" style="flex: 2;">Add Note</button>
+          </div>
+        </div>
+
+        <!-- Notes List -->
+        <div id="notes-list-container" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        <div id="notes-empty-state" class="empty-state" style="display: none; padding: 20px 8px;">
+          <div class="empty-icon">📝</div>
+          <h3>No reminders yet</h3>
+          <p>Add notes with due dates for upcoming bills, rent, or repayments.</p>
+        </div>
       </div>
     </div>
 
@@ -2373,32 +2845,56 @@
     const DB_VERSION = 1;
 
     const DEFAULT_CATEGORIES = [
-      // Expense Categories
-      { id: 'exp_food', name: 'Food', type: 'expense', color: '#E67E22', icon: '🍔' },
+      // Expense Categories (user-defined list & order)
+      { id: 'exp_food', name: 'Food', type: 'expense', color: '#2E9E6B', icon: 'organic' },
       { id: 'exp_transport', name: 'Transport', type: 'expense', color: '#3498DB', icon: '🚌' },
-      { id: 'exp_rent', name: 'Rent', type: 'expense', color: '#8E44AD', icon: '🏠' },
-      { id: 'exp_bills', name: 'Bills & Utilities', type: 'expense', color: '#F39C12', icon: '💡' },
+      { id: 'exp_utilities', name: 'Utilities', type: 'expense', color: '#F39C12', icon: '💡' },
+      { id: 'exp_outside_food', name: 'Outside Food', type: 'expense', color: '#E67E22', icon: '🍔' },
       { id: 'exp_shopping', name: 'Shopping', type: 'expense', color: '#E74C3C', icon: '🛍️' },
-      { id: 'exp_health', name: 'Health', type: 'expense', color: '#1ABC9C', icon: '💊' },
       { id: 'exp_entertainment', name: 'Entertainment', type: 'expense', color: '#9B59B6', icon: '🎬' },
-      { id: 'exp_education', name: 'Education', type: 'expense', color: '#2ECC71', icon: '📚' },
-      { id: 'exp_other', name: 'Other', type: 'expense', color: '#95A5A6', icon: '📌' },
+      { id: 'exp_responsibilities', name: 'Responsibilities', type: 'expense', color: '#5C6BC0', icon: '📋' },
+      { id: 'exp_health', name: 'Health', type: 'expense', color: '#1ABC9C', icon: '💊' },
+      { id: 'exp_rent', name: 'Rent', type: 'expense', color: '#8E44AD', icon: '🏠' },
+      { id: 'exp_other', name: 'Others', type: 'expense', color: '#7F8C8D', icon: '📌' },
       // Income Categories
       { id: 'inc_salary', name: 'Salary/Stipend', type: 'income', color: '#27AE60', icon: '💰' },
       { id: 'inc_freelance', name: 'Freelance', type: 'income', color: '#2980B9', icon: '💻' },
       { id: 'inc_gift', name: 'Gift', type: 'income', color: '#E91E63', icon: '🎁' },
-      { id: 'inc_other', name: 'Other', type: 'income', color: '#95A5A6', icon: '📌' }
+      { id: 'inc_other', name: 'Others', type: 'income', color: '#7F8C8D', icon: '📌' }
     ];
 
+    const PAYMENT_METHODS = [
+      { id: 'cash', label: 'Cash', icon: '💵' },
+      { id: 'upi', label: 'UPI', icon: '📱' },
+      { id: 'gp_lite', label: 'GP Lite', icon: '⚡' },
+      { id: 'pe_lite', label: 'PE Lite', icon: '🟣' }
+    ];
+
+    // Categories excluded from Daily Avg Spend (still shown everywhere else normally)
+    const DAILY_AVG_EXCLUDED_IDS = new Set([
+      'exp_responsibilities',
+      'exp_health',
+      'exp_rent',
+      'exp_other'
+    ]);
+    const DAILY_AVG_EXCLUDED_NAMES = new Set([
+      'responsibilities',
+      'responsibities',
+      'health',
+      'rent',
+      'other',
+      'others'
+    ]);
+
     const PRESET_COLORS = [
-      '#E67E22', '#3498DB', '#8E44AD', '#F39C12', '#E74C3C', '#1ABC9C',
-      '#9B59B6', '#2ECC71', '#95A5A6', '#27AE60', '#2980B9', '#E91E63'
+      '#2E9E6B', '#3498DB', '#F39C12', '#E67E22', '#E74C3C', '#9B59B6',
+      '#5C6BC0', '#1ABC9C', '#8E44AD', '#7F8C8D', '#27AE60', '#E91E63'
     ];
 
     const PRESET_ICONS = [
-      '🍔', '🚌', '🏠', '💡', '🛍️', '💊',
-      '🎬', '📚', '📌', '💰', '💻', '🎁',
-      '✈️', '☕', '🎮', '🏋️', '🐾', '👶',
+      'organic', '🍔', '🚌', '🏠', '💡', '🛍️',
+      '💊', '🎬', '📋', '📌', '💰', '💻',
+      '🎁', '✈️', '☕', '🎮', '🏋️', '🐾',
       '🚗', '📱', '🛒', '🧾', '🍕', '👕'
     ];
 
@@ -2410,8 +2906,18 @@
       categories: [...DEFAULT_CATEGORIES],
       budgets: {
         overall: null, // integer paise or null
-        byCategory: {} // { [categoryId]: integer paise }
+        byCategory: {} // legacy field kept for backup compatibility
       },
+      wallets: {
+        // Opening offset in integer paise for each app/wallet
+        // Actual wallet balance = offset + allTimeIncome(method) - allTimeExpense(method)
+        cash: 0,
+        upi: 0,
+        gp_lite: 0,
+        pe_lite: 0
+      },
+      debts: [], // { id, type: 'borrowed'|'given', person, amountPaise, date, note, createdAt, updatedAt }
+      notes: [], // { id, text, dueDate, done, createdAt, updatedAt }
       settings: {
         name: 'there',
         currency: '₹',
@@ -2425,6 +2931,9 @@
         currentTab: 'home',
         selectedMonth: new Date(), // Date object
         editingTransactionId: null,
+        editingDebtId: null,
+        editingNoteId: null,
+        editingWalletId: null,
         filterState: {
           query: '',
           type: 'all', // 'all' | 'expense' | 'income'
@@ -2438,7 +2947,7 @@
         }
       },
       meta: {
-        version: 1,
+        version: 2,
         lastBackup: null,
         shownAlerts: {} // key: `${yearMonth}_${categoryId}_${threshold}` -> true
       }
@@ -2708,12 +3217,58 @@
       } catch (e) {}
     }
 
+    /* Category icon renderer: supports custom organic SVG leaf logo + emoji */
+    function renderCategoryIconHtml(catOrIcon) {
+      const iconVal = (catOrIcon && typeof catOrIcon === 'object') ? catOrIcon.icon : catOrIcon;
+      const catId = (catOrIcon && typeof catOrIcon === 'object') ? catOrIcon.id : '';
+      if (iconVal === 'organic' || catId === 'exp_food') {
+        return `<svg class="cat-svg-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none">
+          <path d="M19.5 4.5C12.5 4.5 7 8.5 6 15.5C5.7 17.5 6.8 19.2 8.7 19.5C15.5 20.5 19.5 14 19.5 4.5Z" fill="#2E9E6B" fill-opacity="0.18" stroke="#2E9E6B" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M5 20C7.5 15.5 11.5 11.5 16.5 8.5" stroke="#2E9E6B" stroke-width="2" stroke-linecap="round"/>
+          <path d="M9.5 14.5C9.5 12 8.5 10.5 7 9.5" stroke="#3AA6A0" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>`;
+      }
+      return escapeHtml(iconVal || '📌');
+    }
+
+    function getPaymentMethodInfo(methodId) {
+      const found = PAYMENT_METHODS.find(m => m.id === methodId);
+      if (found) return found;
+      if (methodId === 'card') return { id: 'card', label: 'Card', icon: '💳' };
+      if (methodId === 'bank') return { id: 'bank', label: 'Bank', icon: '🏦' };
+      return { id: methodId || 'cash', label: String(methodId || 'Cash').toUpperCase(), icon: '💵' };
+    }
+
+    function isExcludedFromDailyAvg(categoryId) {
+      if (!categoryId) return false;
+      if (DAILY_AVG_EXCLUDED_IDS.has(categoryId)) return true;
+      const cat = state.categories.find(c => c.id === categoryId);
+      if (cat && DAILY_AVG_EXCLUDED_NAMES.has((cat.name || '').trim().toLowerCase())) {
+        return true;
+      }
+      return false;
+    }
+
+    function getCycleElapsedDays(refDate, startDay = 1) {
+      const range = getMonthCycleRange(refDate, startDay);
+      const msPerDay = 86400000;
+      const startUtc = Date.UTC(range.startDate.getFullYear(), range.startDate.getMonth(), range.startDate.getDate());
+      const endUtc = Date.UTC(range.endDate.getFullYear(), range.endDate.getMonth(), range.endDate.getDate());
+      const totalDays = Math.max(1, Math.round((endUtc - startUtc) / msPerDay) + 1);
+
+      const now = new Date();
+      const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      if (todayUtc >= startUtc && todayUtc <= endUtc) {
+        return Math.max(1, Math.round((todayUtc - startUtc) / msPerDay) + 1);
+      }
+      return totalDays;
+    }
+
     /* Currency & Money formatting */
     function formatMoney(amountPaise, options = {}) {
       const paise = Number.isFinite(amountPaise) ? amountPaise : 0;
       const absVal = Math.abs(paise) / 100;
       const sym = state.settings.currency || '₹';
-      const code = state.settings.currencyCode || 'INR';
 
       let formattedNumber = '';
       try {
@@ -2732,9 +3287,21 @@
         } else if (options.signType === 'expense' || (!options.signType && paise < 0)) {
           signStr = '- ';
         }
+      } else if (paise < 0) {
+        // Always show minus sign when value is negative (e.g., expenses > income)
+        signStr = '-';
       }
 
       return `${signStr}${sym}${formattedNumber}`;
+    }
+
+    function formatCompactMoney(amountPaise) {
+      const absRupees = Math.abs(amountPaise) / 100;
+      const sym = state.settings.currency || '₹';
+      const prefix = amountPaise < 0 ? '-' : '';
+      if (absRupees >= 100000) return `${prefix}${sym}${(absRupees / 100000).toFixed(1)}L`;
+      if (absRupees >= 1000) return `${prefix}${sym}${(absRupees / 1000).toFixed(absRupees >= 10000 ? 0 : 1)}k`;
+      return `${prefix}${sym}${Math.round(absRupees)}`;
     }
 
     function parseAmountInput(raw) {
@@ -2871,8 +3438,10 @@
         btn.classList.toggle('active', btn.getAttribute('data-theme-val') === themeVal);
       });
 
-      // Update Chart.js color schemes
-      updateChartThemes();
+      // Re-render active SVG charts so colors adapt immediately
+      if (state.ui.currentTab === 'home' || state.ui.currentTab === 'reports') {
+        renderCurrentTab();
+      }
     }
 
     function isCurrentThemeDark() {
@@ -2883,380 +3452,518 @@
     }
 
     /* ========================================================================
-       7. CHART.JS INSTANCES & CONTROLLERS
+       7. INLINE SVG CHARTS (ZERO EXTERNAL LIBS, 100% OFFLINE RELIABLE)
        ======================================================================== */
-    let homeDonutChart = null;
-    let reportsBarChart = null;
-    let reportsLineChart = null;
-
     function getChartThemeColors() {
       const dark = isCurrentThemeDark();
       return {
         textColor: dark ? '#E6EAF0' : '#1F2A37',
         textSecondary: dark ? '#8D99A8' : '#6B7785',
         borderColor: dark ? '#2A323C' : '#E5E9EF',
-        gridColor: dark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.05)',
-        cardBg: dark ? '#1B2129' : '#FFFFFF'
+        gridColor: dark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)',
+        cardBg: dark ? '#1B2129' : '#FFFFFF',
+        incomeColor: dark ? '#38B87E' : '#2E9E6B',
+        expenseColor: dark ? '#E06865' : '#D9534F',
+        accentColor: dark ? '#48BEB8' : '#3AA6A0'
       };
     }
 
-    function updateChartThemes() {
-      const colors = getChartThemeColors();
-
-      if (homeDonutChart) {
-        homeDonutChart.options.plugins.legend.labels.color = colors.textColor;
-        homeDonutChart.update();
-      }
-
-      if (reportsBarChart) {
-        reportsBarChart.options.scales.x.ticks.color = colors.textSecondary;
-        reportsBarChart.options.scales.y.ticks.color = colors.textSecondary;
-        reportsBarChart.options.scales.x.grid.color = colors.gridColor;
-        reportsBarChart.options.scales.y.grid.color = colors.gridColor;
-        reportsBarChart.options.plugins.legend.labels.color = colors.textColor;
-        reportsBarChart.update();
-      }
-
-      if (reportsLineChart) {
-        reportsLineChart.options.scales.x.ticks.color = colors.textSecondary;
-        reportsLineChart.options.scales.y.ticks.color = colors.textSecondary;
-        reportsLineChart.options.scales.x.grid.color = colors.gridColor;
-        reportsLineChart.options.scales.y.grid.color = colors.gridColor;
-        reportsLineChart.update();
-      }
+    function attachChartTooltip(tooltipEl, text) {
+      if (!tooltipEl) return;
+      tooltipEl.textContent = text;
+      tooltipEl.classList.add('show');
+      clearTimeout(tooltipEl._hideTimer);
+      tooltipEl._hideTimer = setTimeout(() => {
+        tooltipEl.classList.remove('show');
+      }, 2800);
     }
 
-    function renderHomeDonutChart(categorySpending) {
-      const canvas = document.getElementById('home-donut-chart');
-      const wrapper = document.getElementById('home-donut-wrapper');
-      const emptyEl = document.getElementById('home-donut-empty');
+    /* Home: Spending by Category Percentage Bar Graph (only spent categories) */
+    function renderHomeCategoryBarChart(categorySpending) {
+      const wrap = document.getElementById('home-cat-bar-svg-wrap');
+      const wrapper = document.getElementById('home-cat-bar-wrapper');
+      const emptyEl = document.getElementById('home-cat-bar-empty');
       const legendEl = document.getElementById('home-category-legend');
+      const tooltipEl = document.getElementById('home-cat-bar-tooltip');
 
-      if (!canvas || !window.Chart) return;
+      if (!wrap || !wrapper || !emptyEl || !legendEl) return;
+
+      // Remove old SVG if present
+      const oldSvg = wrap.querySelector('svg');
+      if (oldSvg) oldSvg.remove();
 
       const items = Object.values(categorySpending).filter(c => c.totalPaise > 0);
-
       if (items.length === 0) {
         wrapper.style.display = 'none';
         emptyEl.style.display = 'flex';
-        if (homeDonutChart) {
-          homeDonutChart.destroy();
-          homeDonutChart = null;
-        }
         return;
       }
 
       wrapper.style.display = 'block';
       emptyEl.style.display = 'none';
 
-      // Sort descending by amount
+      // Sort descending by amount spent
       items.sort((a, b) => b.totalPaise - a.totalPaise);
-
-      const labels = items.map(i => `${i.icon} ${i.name}`);
-      const data = items.map(i => i.totalPaise / 100);
-      const bgColors = items.map(i => i.color);
-
-      // Render custom legend
       const totalMonthPaise = items.reduce((sum, i) => sum + i.totalPaise, 0);
+
+      // Compute exact percentage per spent category
+      const enriched = items.map(item => ({
+        ...item,
+        pct: totalMonthPaise > 0 ? Math.round((item.totalPaise / totalMonthPaise) * 100) : 0,
+        exactPct: totalMonthPaise > 0 ? (item.totalPaise / totalMonthPaise) * 100 : 0
+      }));
+
+      const colors = getChartThemeColors();
+      const count = enriched.length;
+      const barSlot = Math.max(48, Math.floor(300 / Math.max(count, 1)));
+      const padLeft = 34;
+      const padRight = 12;
+      const padTop = 22;
+      const padBottom = 42;
+      const chartW = Math.max(330, padLeft + padRight + count * barSlot);
+      const chartH = 205;
+      const plotH = chartH - padTop - padBottom;
+      const maxPct = Math.max(20, Math.ceil(Math.max(...enriched.map(i => i.exactPct)) / 10) * 10);
+
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', `0 0 ${chartW} ${chartH}`);
+      if (chartW > 340) {
+        svg.style.minWidth = `${chartW}px`;
+      }
+
+      // Horizontal % gridlines (0%, 50% of max, max%)
+      [0, maxPct / 2, maxPct].forEach(tickPct => {
+        const y = padTop + plotH - (tickPct / maxPct) * plotH;
+        const line = document.createElementNS(svgNS, 'line');
+        line.setAttribute('x1', padLeft);
+        line.setAttribute('y1', y);
+        line.setAttribute('x2', chartW - padRight);
+        line.setAttribute('y2', y);
+        line.setAttribute('stroke', colors.gridColor);
+        line.setAttribute('stroke-width', '1');
+        svg.appendChild(line);
+
+        const lbl = document.createElementNS(svgNS, 'text');
+        lbl.setAttribute('x', padLeft - 5);
+        lbl.setAttribute('y', y + 3);
+        lbl.setAttribute('text-anchor', 'end');
+        lbl.setAttribute('font-size', '9');
+        lbl.setAttribute('fill', colors.textSecondary);
+        lbl.textContent = `${Math.round(tickPct)}%`;
+        svg.appendChild(lbl);
+      });
+
+      const barW = Math.min(30, Math.max(18, barSlot - 18));
+
+      enriched.forEach((item, idx) => {
+        const cx = padLeft + idx * barSlot + barSlot / 2;
+        const barH = Math.max(4, (item.exactPct / maxPct) * plotH);
+        const bx = cx - barW / 2;
+        const by = padTop + plotH - barH;
+
+        const g = document.createElementNS(svgNS, 'g');
+        g.style.cursor = 'pointer';
+
+        // Bar rect (rounded top via path)
+        const r = Math.min(6, barW / 2, barH);
+        const path = document.createElementNS(svgNS, 'path');
+        const d = `M ${bx},${by + r} Q ${bx},${by} ${bx + r},${by} L ${bx + barW - r},${by} Q ${bx + barW},${by} ${bx + barW},${by + r} L ${bx + barW},${padTop + plotH} L ${bx},${padTop + plotH} Z`;
+        path.setAttribute('d', d);
+        path.setAttribute('fill', item.color || '#3AA6A0');
+        g.appendChild(path);
+
+        // Percentage label above bar
+        const pctTxt = document.createElementNS(svgNS, 'text');
+        pctTxt.setAttribute('x', cx);
+        pctTxt.setAttribute('y', by - 5);
+        pctTxt.setAttribute('text-anchor', 'middle');
+        pctTxt.setAttribute('font-size', '10');
+        pctTxt.setAttribute('font-weight', '700');
+        pctTxt.setAttribute('fill', colors.textColor);
+        pctTxt.textContent = `${item.pct}%`;
+        g.appendChild(pctTxt);
+
+        // Category icon below X axis
+        if (item.icon === 'organic' || item.id === 'exp_food') {
+          const leafG = document.createElementNS(svgNS, 'g');
+          leafG.setAttribute('transform', `translate(${cx - 8}, ${padTop + plotH + 5}) scale(0.66)`);
+          const leaf1 = document.createElementNS(svgNS, 'path');
+          leaf1.setAttribute('d', 'M19.5 4.5C12.5 4.5 7 8.5 6 15.5C5.7 17.5 6.8 19.2 8.7 19.5C15.5 20.5 19.5 14 19.5 4.5Z');
+          leaf1.setAttribute('fill', '#2E9E6B');
+          leaf1.setAttribute('fill-opacity', '0.25');
+          leaf1.setAttribute('stroke', '#2E9E6B');
+          leaf1.setAttribute('stroke-width', '2');
+          const leaf2 = document.createElementNS(svgNS, 'path');
+          leaf2.setAttribute('d', 'M5 20C7.5 15.5 11.5 11.5 16.5 8.5');
+          leaf2.setAttribute('stroke', '#2E9E6B');
+          leaf2.setAttribute('stroke-width', '2');
+          leaf2.setAttribute('stroke-linecap', 'round');
+          leafG.appendChild(leaf1);
+          leafG.appendChild(leaf2);
+          g.appendChild(leafG);
+        } else {
+          const iconTxt = document.createElementNS(svgNS, 'text');
+          iconTxt.setAttribute('x', cx);
+          iconTxt.setAttribute('y', padTop + plotH + 17);
+          iconTxt.setAttribute('text-anchor', 'middle');
+          iconTxt.setAttribute('font-size', '13');
+          iconTxt.textContent = item.icon || '📌';
+          g.appendChild(iconTxt);
+        }
+
+        // Short category name under icon
+        const nameTxt = document.createElementNS(svgNS, 'text');
+        nameTxt.setAttribute('x', cx);
+        nameTxt.setAttribute('y', padTop + plotH + 31);
+        nameTxt.setAttribute('text-anchor', 'middle');
+        nameTxt.setAttribute('font-size', '9');
+        nameTxt.setAttribute('fill', colors.textSecondary);
+        const shortName = item.name.length > 7 ? item.name.slice(0, 6) + '…' : item.name;
+        nameTxt.textContent = shortName;
+        g.appendChild(nameTxt);
+
+        // Tap / click tooltip
+        g.addEventListener('click', () => {
+          attachChartTooltip(tooltipEl, `${item.name}: ${formatMoney(item.totalPaise)} (${item.pct}%)`);
+        });
+
+        svg.appendChild(g);
+      });
+
+      wrap.appendChild(svg);
+
+      // Render detailed breakdown rows below chart
       legendEl.innerHTML = '';
-      items.slice(0, 5).forEach(item => {
-        const pct = totalMonthPaise > 0 ? Math.round((item.totalPaise / totalMonthPaise) * 100) : 0;
+      enriched.forEach(item => {
         const row = document.createElement('div');
         row.className = 'category-legend-row';
         row.innerHTML = `
           <div class="category-legend-left">
             <span class="cat-color-dot" style="background-color: ${escapeHtml(item.color)};"></span>
-            <span>${escapeHtml(item.icon)} ${escapeHtml(item.name)}</span>
+            <span>${renderCategoryIconHtml(item)} ${escapeHtml(item.name)}</span>
           </div>
           <div style="font-weight: 600;" class="tabular-nums">
-            ${formatMoney(item.totalPaise)} <span style="font-size: 11px; color: var(--text-secondary); font-weight: normal;">(${pct}%)</span>
+            ${formatMoney(item.totalPaise)} <span style="font-size: 11px; color: var(--text-secondary); font-weight: normal;">(${item.pct}%)</span>
           </div>
         `;
         legendEl.appendChild(row);
       });
-
-      if (homeDonutChart) {
-        homeDonutChart.data.labels = labels;
-        homeDonutChart.data.datasets[0].data = data;
-        homeDonutChart.data.datasets[0].backgroundColor = bgColors;
-        homeDonutChart.update();
-      } else {
-        const ctx = canvas.getContext('2d');
-        homeDonutChart = new Chart(ctx, {
-          type: 'doughnut',
-          data: {
-            labels,
-            datasets: [{
-              data,
-              backgroundColor: bgColors,
-              borderWidth: 2,
-              borderColor: 'var(--card)'
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                callbacks: {
-                  label: (ctx) => {
-                    const val = ctx.raw || 0;
-                    return ` ${formatMoney(Math.round(val * 100))}`;
-                  }
-                }
-              }
-            },
-            cutout: '68%'
-          }
-        });
-      }
     }
 
+    /* Reports: 6-Month Income vs Expense Grouped Bar Chart (Inline SVG) */
     function renderReportsBarChart() {
-      const canvas = document.getElementById('reports-bar-chart');
+      const wrap = document.getElementById('reports-bar-svg-wrap');
+      const legendEl = document.getElementById('reports-bar-legend');
       const emptyEl = document.getElementById('reports-bar-empty');
-      if (!canvas || !window.Chart) return;
+      const tooltipEl = document.getElementById('reports-bar-tooltip');
+      if (!wrap || !emptyEl) return;
+
+      const oldSvg = wrap.querySelector('svg');
+      if (oldSvg) oldSvg.remove();
 
       const colors = getChartThemeColors();
-
-      // Compute last 6 months starting from selectedMonth
-      const months = [];
       const refDate = state.ui.selectedMonth;
+      const startDay = state.settings.monthStartDay || 1;
+      const months = [];
 
       for (let i = 5; i >= 0; i--) {
         const d = new Date(refDate.getFullYear(), refDate.getMonth() - i, 1);
+        let incPaise = 0;
+        let expPaise = 0;
+        state.transactions.forEach(tx => {
+          if (isTxInMonth(tx.date, d, startDay)) {
+            if (tx.type === 'income') incPaise += tx.amountPaise;
+            else if (tx.type === 'expense') expPaise += tx.amountPaise;
+          }
+        });
         months.push({
           date: d,
           label: d.toLocaleDateString('en-IN', { month: 'short' }),
-          key: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`,
-          incomePaise: 0,
-          expensePaise: 0
+          incomePaise: incPaise,
+          expensePaise: expPaise
         });
       }
-
-      state.transactions.forEach(tx => {
-        const txMonthKey = tx.date.substring(0, 7);
-        const m = months.find(item => item.key === txMonthKey);
-        if (m) {
-          if (tx.type === 'income') m.incomePaise += tx.amountPaise;
-          else if (tx.type === 'expense') m.expensePaise += tx.amountPaise;
-        }
-      });
 
       const hasData = months.some(m => m.incomePaise > 0 || m.expensePaise > 0);
       if (!hasData) {
-        canvas.style.display = 'none';
+        wrap.style.display = 'none';
+        if (legendEl) legendEl.style.display = 'none';
         emptyEl.style.display = 'flex';
-        if (reportsBarChart) {
-          reportsBarChart.destroy();
-          reportsBarChart = null;
-        }
         return;
       }
 
-      canvas.style.display = 'block';
+      wrap.style.display = 'block';
+      if (legendEl) legendEl.style.display = 'flex';
       emptyEl.style.display = 'none';
 
-      const labels = months.map(m => m.label);
-      const incomeData = months.map(m => m.incomePaise / 100);
-      const expenseData = months.map(m => m.expensePaise / 100);
+      const maxVal = Math.max(100, ...months.flatMap(m => [m.incomePaise, m.expensePaise]));
+      const chartW = 340;
+      const chartH = 200;
+      const padLeft = 44;
+      const padRight = 10;
+      const padTop = 16;
+      const padBottom = 28;
+      const plotW = chartW - padLeft - padRight;
+      const plotH = chartH - padTop - padBottom;
 
-      if (reportsBarChart) {
-        reportsBarChart.data.labels = labels;
-        reportsBarChart.data.datasets[0].data = incomeData;
-        reportsBarChart.data.datasets[1].data = expenseData;
-        reportsBarChart.update();
-      } else {
-        const ctx = canvas.getContext('2d');
-        reportsBarChart = new Chart(ctx, {
-          type: 'bar',
-          data: {
-            labels,
-            datasets: [
-              {
-                label: 'Income',
-                data: incomeData,
-                backgroundColor: 'rgba(46, 158, 107, 0.85)',
-                borderRadius: 4
-              },
-              {
-                label: 'Expense',
-                data: expenseData,
-                backgroundColor: 'rgba(217, 83, 79, 0.85)',
-                borderRadius: 4
-              }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-              x: {
-                ticks: { color: colors.textSecondary },
-                grid: { color: colors.gridColor }
-              },
-              y: {
-                ticks: {
-                  color: colors.textSecondary,
-                  callback: (val) => `${state.settings.currency}${val}`
-                },
-                grid: { color: colors.gridColor }
-              }
-            },
-            plugins: {
-              legend: {
-                labels: { color: colors.textColor }
-              },
-              tooltip: {
-                callbacks: {
-                  label: (ctx) => `${ctx.dataset.label}: ${formatMoney(Math.round(ctx.raw * 100))}`
-                }
-              }
-            }
-          }
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', `0 0 ${chartW} ${chartH}`);
+
+      // Horizontal gridlines (0, 50%, 100% of max)
+      [0, 0.5, 1].forEach(ratio => {
+        const val = maxVal * ratio;
+        const y = padTop + plotH - ratio * plotH;
+        const line = document.createElementNS(svgNS, 'line');
+        line.setAttribute('x1', padLeft);
+        line.setAttribute('y1', y);
+        line.setAttribute('x2', chartW - padRight);
+        line.setAttribute('y2', y);
+        line.setAttribute('stroke', colors.gridColor);
+        line.setAttribute('stroke-width', '1');
+        svg.appendChild(line);
+
+        const lbl = document.createElementNS(svgNS, 'text');
+        lbl.setAttribute('x', padLeft - 5);
+        lbl.setAttribute('y', y + 3);
+        lbl.setAttribute('text-anchor', 'end');
+        lbl.setAttribute('font-size', '9');
+        lbl.setAttribute('fill', colors.textSecondary);
+        lbl.textContent = formatCompactMoney(val);
+        svg.appendChild(lbl);
+      });
+
+      const slotW = plotW / 6;
+      const barW = Math.min(16, (slotW - 14) / 2);
+
+      months.forEach((m, idx) => {
+        const cx = padLeft + idx * slotW + slotW / 2;
+        const incH = m.incomePaise > 0 ? Math.max(3, (m.incomePaise / maxVal) * plotH) : 0;
+        const expH = m.expensePaise > 0 ? Math.max(3, (m.expensePaise / maxVal) * plotH) : 0;
+
+        const g = document.createElementNS(svgNS, 'g');
+        g.style.cursor = 'pointer';
+
+        // Invisible hit area for easy mobile tap
+        const hitRect = document.createElementNS(svgNS, 'rect');
+        hitRect.setAttribute('x', padLeft + idx * slotW);
+        hitRect.setAttribute('y', padTop);
+        hitRect.setAttribute('width', slotW);
+        hitRect.setAttribute('height', plotH + padBottom);
+        hitRect.setAttribute('fill', 'transparent');
+        g.appendChild(hitRect);
+
+        // Income bar
+        if (incH > 0) {
+          const rect = document.createElementNS(svgNS, 'rect');
+          rect.setAttribute('x', cx - barW - 2);
+          rect.setAttribute('y', padTop + plotH - incH);
+          rect.setAttribute('width', barW);
+          rect.setAttribute('height', incH);
+          rect.setAttribute('rx', '3');
+          rect.setAttribute('fill', colors.incomeColor);
+          g.appendChild(rect);
+        }
+
+        // Expense bar
+        if (expH > 0) {
+          const rect = document.createElementNS(svgNS, 'rect');
+          rect.setAttribute('x', cx + 2);
+          rect.setAttribute('y', padTop + plotH - expH);
+          rect.setAttribute('width', barW);
+          rect.setAttribute('height', expH);
+          rect.setAttribute('rx', '3');
+          rect.setAttribute('fill', colors.expenseColor);
+          g.appendChild(rect);
+        }
+
+        // Month label
+        const lbl = document.createElementNS(svgNS, 'text');
+        lbl.setAttribute('x', cx);
+        lbl.setAttribute('y', padTop + plotH + 16);
+        lbl.setAttribute('text-anchor', 'middle');
+        lbl.setAttribute('font-size', '10');
+        lbl.setAttribute('font-weight', '600');
+        lbl.setAttribute('fill', colors.textSecondary);
+        lbl.textContent = m.label;
+        g.appendChild(lbl);
+
+        g.addEventListener('click', () => {
+          attachChartTooltip(
+            tooltipEl,
+            `${m.label}: In ${formatCompactMoney(m.incomePaise)} • Out ${formatCompactMoney(m.expensePaise)}`
+          );
         });
-      }
+
+        svg.appendChild(g);
+      });
+
+      wrap.appendChild(svg);
     }
 
+    /* Reports: Daily Spending Line Chart for Selected Month (Inline SVG) */
     function renderReportsLineChart() {
-      const canvas = document.getElementById('reports-line-chart');
+      const wrap = document.getElementById('reports-line-svg-wrap');
       const emptyEl = document.getElementById('reports-line-empty');
-      if (!canvas || !window.Chart) return;
+      const tooltipEl = document.getElementById('reports-line-tooltip');
+      if (!wrap || !emptyEl) return;
+
+      const oldSvg = wrap.querySelector('svg');
+      if (oldSvg) oldSvg.remove();
 
       const colors = getChartThemeColors();
-      const refDate = state.ui.selectedMonth;
-      const year = refDate.getFullYear();
-      const month = refDate.getMonth();
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const range = getMonthCycleRange(state.ui.selectedMonth, state.settings.monthStartDay || 1);
 
+      // Build every day in the cycle
       const days = [];
-      for (let day = 1; day <= daysInMonth; day++) {
-        const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const cur = new Date(range.startDate.getFullYear(), range.startDate.getMonth(), range.startDate.getDate());
+      const end = new Date(range.endDate.getFullYear(), range.endDate.getMonth(), range.endDate.getDate());
+
+      while (cur <= end) {
+        const dateStr = getLocalDateString(cur);
         days.push({
-          day,
+          dayLabel: String(cur.getDate()),
           dateStr,
           expensePaise: 0
         });
+        cur.setDate(cur.getDate() + 1);
       }
 
+      const dayMap = new Map(days.map(d => [d.dateStr, d]));
       state.transactions.forEach(tx => {
         if (tx.type === 'expense') {
-          const match = days.find(d => d.dateStr === tx.date);
-          if (match) {
-            match.expensePaise += tx.amountPaise;
-          }
+          const match = dayMap.get(tx.date);
+          if (match) match.expensePaise += tx.amountPaise;
         }
       });
 
       const totalSpent = days.reduce((sum, d) => sum + d.expensePaise, 0);
-      if (totalSpent === 0) {
-        canvas.style.display = 'none';
+      if (totalSpent === 0 || days.length === 0) {
+        wrap.style.display = 'none';
         emptyEl.style.display = 'flex';
-        if (reportsLineChart) {
-          reportsLineChart.destroy();
-          reportsLineChart = null;
-        }
         return;
       }
 
-      canvas.style.display = 'block';
+      wrap.style.display = 'block';
       emptyEl.style.display = 'none';
 
-      const labels = days.map(d => d.day);
-      const data = days.map(d => d.expensePaise / 100);
+      const maxVal = Math.max(100, ...days.map(d => d.expensePaise));
+      const chartW = 340;
+      const chartH = 200;
+      const padLeft = 44;
+      const padRight = 12;
+      const padTop = 18;
+      const padBottom = 28;
+      const plotW = chartW - padLeft - padRight;
+      const plotH = chartH - padTop - padBottom;
 
-      if (reportsLineChart) {
-        reportsLineChart.data.labels = labels;
-        reportsLineChart.data.datasets[0].data = data;
-        reportsLineChart.update();
-      } else {
-        const ctx = canvas.getContext('2d');
-        reportsLineChart = new Chart(ctx, {
-          type: 'line',
-          data: {
-            labels,
-            datasets: [{
-              label: 'Daily Spend',
-              data,
-              borderColor: '#3AA6A0',
-              backgroundColor: 'rgba(58, 166, 160, 0.15)',
-              fill: true,
-              tension: 0.3,
-              pointRadius: 2,
-              pointHoverRadius: 5
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: {
-              x: {
-                ticks: { color: colors.textSecondary },
-                grid: { color: colors.gridColor }
-              },
-              y: {
-                ticks: {
-                  color: colors.textSecondary,
-                  callback: (val) => `${state.settings.currency}${val}`
-                },
-                grid: { color: colors.gridColor }
-              }
-            },
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                callbacks: {
-                  label: (ctx) => `Spent: ${formatMoney(Math.round(ctx.raw * 100))}`
-                }
-              }
-            }
-          }
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', `0 0 ${chartW} ${chartH}`);
+
+      // Y-axis gridlines
+      [0, 0.5, 1].forEach(ratio => {
+        const val = maxVal * ratio;
+        const y = padTop + plotH - ratio * plotH;
+        const line = document.createElementNS(svgNS, 'line');
+        line.setAttribute('x1', padLeft);
+        line.setAttribute('y1', y);
+        line.setAttribute('x2', chartW - padRight);
+        line.setAttribute('y2', y);
+        line.setAttribute('stroke', colors.gridColor);
+        line.setAttribute('stroke-width', '1');
+        svg.appendChild(line);
+
+        const lbl = document.createElementNS(svgNS, 'text');
+        lbl.setAttribute('x', padLeft - 5);
+        lbl.setAttribute('y', y + 3);
+        lbl.setAttribute('text-anchor', 'end');
+        lbl.setAttribute('font-size', '9');
+        lbl.setAttribute('fill', colors.textSecondary);
+        lbl.textContent = formatCompactMoney(val);
+        svg.appendChild(lbl);
+      });
+
+      // Compute points
+      const stepX = days.length > 1 ? plotW / (days.length - 1) : 0;
+      const pts = days.map((d, i) => {
+        const x = padLeft + i * stepX;
+        const y = padTop + plotH - (d.expensePaise / maxVal) * plotH;
+        return { x, y, ...d };
+      });
+
+      // Area under line
+      const areaPts = [
+        `${pts[0].x},${padTop + plotH}`,
+        ...pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`),
+        `${pts[pts.length - 1].x},${padTop + plotH}`
+      ].join(' ');
+      const area = document.createElementNS(svgNS, 'polygon');
+      area.setAttribute('points', areaPts);
+      area.setAttribute('fill', colors.accentColor);
+      area.setAttribute('fill-opacity', '0.16');
+      svg.appendChild(area);
+
+      // Polyline
+      const linePath = document.createElementNS(svgNS, 'polyline');
+      linePath.setAttribute('points', pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '));
+      linePath.setAttribute('fill', 'none');
+      linePath.setAttribute('stroke', colors.accentColor);
+      linePath.setAttribute('stroke-width', '2.2');
+      linePath.setAttribute('stroke-linejoin', 'round');
+      linePath.setAttribute('stroke-linecap', 'round');
+      svg.appendChild(linePath);
+
+      // X-axis tick labels (~6 ticks evenly spaced)
+      const tickStep = Math.max(1, Math.floor(days.length / 6));
+      pts.forEach((p, idx) => {
+        if (idx === 0 || idx === pts.length - 1 || idx % tickStep === 0) {
+          const lbl = document.createElementNS(svgNS, 'text');
+          lbl.setAttribute('x', p.x);
+          lbl.setAttribute('y', padTop + plotH + 16);
+          lbl.setAttribute('text-anchor', 'middle');
+          lbl.setAttribute('font-size', '9');
+          lbl.setAttribute('fill', colors.textSecondary);
+          lbl.textContent = p.dayLabel;
+          svg.appendChild(lbl);
+        }
+
+        // Data point + touch hit target for days with spending
+        if (p.expensePaise > 0) {
+          const dot = document.createElementNS(svgNS, 'circle');
+          dot.setAttribute('cx', p.x);
+          dot.setAttribute('cy', p.y);
+          dot.setAttribute('r', '3.2');
+          dot.setAttribute('fill', colors.accentColor);
+          dot.setAttribute('stroke', colors.cardBg);
+          dot.setAttribute('stroke-width', '1.2');
+          svg.appendChild(dot);
+        }
+
+        const hit = document.createElementNS(svgNS, 'rect');
+        hit.setAttribute('x', p.x - Math.max(5, stepX / 2));
+        hit.setAttribute('y', padTop);
+        hit.setAttribute('width', Math.max(10, stepX));
+        hit.setAttribute('height', plotH + padBottom);
+        hit.setAttribute('fill', 'transparent');
+        hit.style.cursor = 'pointer';
+        hit.addEventListener('click', () => {
+          attachChartTooltip(tooltipEl, `${formatShortDate(p.dateStr)}: ${formatMoney(p.expensePaise)}`);
         });
-      }
+        svg.appendChild(hit);
+      });
+
+      wrap.appendChild(svg);
     }
 
     /* ========================================================================
-       8. BUDGET ALERT SYSTEM
+       8. BUDGET ALERT SYSTEM (OVERALL MONTHLY BUDGET)
        ======================================================================== */
     function checkBudgetAlerts() {
       const monthKey = `${state.ui.selectedMonth.getFullYear()}-${String(state.ui.selectedMonth.getMonth() + 1).padStart(2, '0')}`;
       const monthTxs = state.transactions.filter(tx => isTxInMonth(tx.date, state.ui.selectedMonth, state.settings.monthStartDay));
 
-      // Calculate category spending
-      const spentByCat = {};
-      monthTxs.forEach(tx => {
-        if (tx.type === 'expense') {
-          spentByCat[tx.categoryId] = (spentByCat[tx.categoryId] || 0) + tx.amountPaise;
-        }
-      });
-
-      // Check category thresholds
-      Object.entries(state.budgets.byCategory).forEach(([catId, limitPaise]) => {
-        if (!limitPaise || limitPaise <= 0) return;
-        const spent = spentByCat[catId] || 0;
-        const pct = Math.round((spent / limitPaise) * 100);
-        const cat = state.categories.find(c => c.id === catId);
-        const catName = cat ? cat.name : 'Category';
-
-        if (pct >= 100) {
-          const alertKey = `${monthKey}_${catId}_100`;
-          if (!state.meta.shownAlerts[alertKey]) {
-            state.meta.shownAlerts[alertKey] = true;
-            db.setMeta('shownAlerts', state.meta.shownAlerts);
-            showToast(`⚠️ Budget Exceeded: ${catName} is at ${pct}% of limit!`, { duration: 5000 });
-          }
-        } else if (pct >= 80) {
-          const alertKey = `${monthKey}_${catId}_80`;
-          if (!state.meta.shownAlerts[alertKey]) {
-            state.meta.shownAlerts[alertKey] = true;
-            db.setMeta('shownAlerts', state.meta.shownAlerts);
-            showToast(`⚠️ Budget Warning: ${catName} has reached ${pct}% of limit!`, { duration: 5000 });
-          }
-        }
-      });
-
-      // Check overall budget
       if (state.budgets.overall && state.budgets.overall > 0) {
         const totalExp = monthTxs.filter(t => t.type === 'expense').reduce((sum, t) => sum + t.amountPaise, 0);
         const overallPct = Math.round((totalExp / state.budgets.overall) * 100);
@@ -3288,12 +3995,16 @@
       document.getElementById('home-greeting-name').textContent = state.settings.name || 'there';
       document.getElementById('home-month-display').textContent = getMonthYearLabel(state.ui.selectedMonth);
 
+      // Update Notes Bell Badge
+      updateNotesBellBadge();
+
       // Filter transactions for selected month
       const monthTxs = state.transactions.filter(tx => isTxInMonth(tx.date, state.ui.selectedMonth, state.settings.monthStartDay));
 
       // Calculate totals
       let totalIncomePaise = 0;
       let totalExpensePaise = 0;
+      let dailyAvgEligibleExpensePaise = 0;
       const catSpending = {};
 
       // Initialize all categories with 0
@@ -3308,8 +4019,11 @@
           totalIncomePaise += tx.amountPaise;
         } else if (tx.type === 'expense') {
           totalExpensePaise += tx.amountPaise;
+          if (!isExcludedFromDailyAvg(tx.categoryId)) {
+            dailyAvgEligibleExpensePaise += tx.amountPaise;
+          }
           if (!catSpending[tx.categoryId]) {
-            const cat = state.categories.find(c => c.id === tx.categoryId) || { name: 'Other', color: '#95A5A6', icon: '📌' };
+            const cat = state.categories.find(c => c.id === tx.categoryId) || { name: 'Others', color: '#7F8C8D', icon: '📌' };
             catSpending[tx.categoryId] = { id: tx.categoryId, ...cat, totalPaise: 0 };
           }
           catSpending[tx.categoryId].totalPaise += tx.amountPaise;
@@ -3328,14 +4042,24 @@
 
       let prevIncomePaise = 0;
       let prevExpensePaise = 0;
+      let prevDailyAvgEligiblePaise = 0;
       prevMonthTxs.forEach(tx => {
         if (tx.type === 'income') prevIncomePaise += tx.amountPaise;
-        else if (tx.type === 'expense') prevExpensePaise += tx.amountPaise;
+        else if (tx.type === 'expense') {
+          prevExpensePaise += tx.amountPaise;
+          if (!isExcludedFromDailyAvg(tx.categoryId)) {
+            prevDailyAvgEligiblePaise += tx.amountPaise;
+          }
+        }
       });
 
       // Savings Rate
-      const currentSavingsRate = totalIncomePaise > 0 ? Math.round(((totalIncomePaise - totalExpensePaise) / totalIncomePaise) * 100) : 0;
-      const prevSavingsRate = prevIncomePaise > 0 ? Math.round(((prevIncomePaise - prevExpensePaise) / prevIncomePaise) * 100) : 0;
+      const currentSavingsRate = totalIncomePaise > 0
+        ? Math.round(((totalIncomePaise - totalExpensePaise) / totalIncomePaise) * 100)
+        : (totalExpensePaise > 0 ? -100 : 0);
+      const prevSavingsRate = prevIncomePaise > 0
+        ? Math.round(((prevIncomePaise - prevExpensePaise) / prevIncomePaise) * 100)
+        : (prevExpensePaise > 0 ? -100 : 0);
       const rateDiff = currentSavingsRate - prevSavingsRate;
 
       document.getElementById('home-savings-rate').textContent = `${currentSavingsRate}%`;
@@ -3351,14 +4075,12 @@
         savingsRateChangeEl.innerHTML = `<span>▼ ${rateDiff}%</span> vs last month`;
       }
 
-      // Daily Average Spend
-      const now = new Date();
-      const isCurrentMonth = state.ui.selectedMonth.getFullYear() === now.getFullYear() && state.ui.selectedMonth.getMonth() === now.getMonth();
-      const daysCounted = isCurrentMonth ? Math.max(1, now.getDate()) : new Date(state.ui.selectedMonth.getFullYear(), state.ui.selectedMonth.getMonth() + 1, 0).getDate();
-      const dailyAvgPaise = Math.round(totalExpensePaise / daysCounted);
+      // Daily Average Spend (excludes Responsibilities, Health, Rent, Others)
+      const daysCounted = getCycleElapsedDays(state.ui.selectedMonth, state.settings.monthStartDay);
+      const dailyAvgPaise = Math.round(dailyAvgEligibleExpensePaise / daysCounted);
 
-      const prevDaysCount = new Date(prevMonth.getFullYear(), prevMonth.getMonth() + 1, 0).getDate();
-      const prevDailyAvgPaise = prevMonthTxs.length > 0 ? Math.round(prevExpensePaise / prevDaysCount) : 0;
+      const prevDaysCount = getCycleElapsedDays(prevMonth, state.settings.monthStartDay);
+      const prevDailyAvgPaise = prevMonthTxs.length > 0 ? Math.round(prevDailyAvgEligiblePaise / prevDaysCount) : 0;
       const dailyDiffPaise = dailyAvgPaise - prevDailyAvgPaise;
 
       document.getElementById('home-daily-avg').textContent = formatMoney(dailyAvgPaise);
@@ -3367,7 +4089,6 @@
         dailyAvgChangeEl.className = 'stat-change neutral';
         dailyAvgChangeEl.innerHTML = '<span>—</span> vs last month';
       } else if (dailyDiffPaise <= 0) {
-        // Spending less is positive
         dailyAvgChangeEl.className = 'stat-change positive';
         dailyAvgChangeEl.innerHTML = `<span>▼ ${formatMoney(Math.abs(dailyDiffPaise))}</span> vs last mo`;
       } else {
@@ -3375,132 +4096,122 @@
         dailyAvgChangeEl.innerHTML = `<span>▲ +${formatMoney(dailyDiffPaise)}</span> vs last mo`;
       }
 
-      // Donut Chart
-      renderHomeDonutChart(catSpending);
+      // Wallets & Apps section (above Spending by Category)
+      renderHomeWallets();
 
-      // Budgets Overview (Top 3)
-      renderHomeBudgetsOverview(catSpending);
+      // Spending by Category Percentage Bar Graph
+      renderHomeCategoryBarChart(catSpending);
 
-      // Recent Transactions (Last 5)
-      renderHomeRecentTransactions(monthTxs);
+      // Borrowed & Lent section (persists across months)
+      renderHomeDebts();
     }
 
-    function renderHomeBudgetsOverview(catSpending) {
-      const container = document.getElementById('home-top-budgets-list');
-      const emptyEl = document.getElementById('home-budget-empty');
-      const alertBanner = document.getElementById('home-budget-alert-banner');
-      const alertText = document.getElementById('home-budget-alert-text');
-
-      container.innerHTML = '';
-
-      const budgetList = [];
-      let maxPct = 0;
-      let alertCategoryName = '';
-
-      Object.entries(state.budgets.byCategory).forEach(([catId, limitPaise]) => {
-        if (!limitPaise || limitPaise <= 0) return;
-        const spent = catSpending[catId] ? catSpending[catId].totalPaise : 0;
-        const pct = Math.round((spent / limitPaise) * 100);
-        const cat = state.categories.find(c => c.id === catId);
-        if (pct > maxPct) {
-          maxPct = pct;
-          alertCategoryName = cat ? cat.name : 'A category';
+    function computeWalletBalance(methodId) {
+      const offset = (state.wallets && Number.isFinite(state.wallets[methodId])) ? state.wallets[methodId] : 0;
+      let txNet = 0;
+      state.transactions.forEach(tx => {
+        if (tx.paymentMethod === methodId) {
+          if (tx.type === 'income') txNet += tx.amountPaise;
+          else if (tx.type === 'expense') txNet -= tx.amountPaise;
         }
-        budgetList.push({
-          catId,
-          cat: cat || { name: 'Category', icon: '🎯' },
-          spent,
-          limitPaise,
-          pct
-        });
       });
+      return { offset, txNet, balance: offset + txNet };
+    }
 
-      // Show alert banner if any budget >= 80%
-      if (maxPct >= 80) {
-        alertBanner.style.display = 'flex';
-        alertText.textContent = `⚠️ ${alertCategoryName} has reached ${maxPct}% of its monthly limit!`;
-      } else {
-        alertBanner.style.display = 'none';
-      }
+    function renderHomeWallets() {
+      const grid = document.getElementById('home-wallets-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
 
-      if (budgetList.length === 0 && (!state.budgets.overall || state.budgets.overall <= 0)) {
-        emptyEl.style.display = 'flex';
-        return;
-      }
+      PAYMENT_METHODS.forEach(pm => {
+        const { balance } = computeWalletBalance(pm.id);
+        const tile = document.createElement('button');
+        tile.type = 'button';
+        tile.className = 'wallet-tile';
+        tile.setAttribute('aria-label', `${pm.label} balance ${formatMoney(balance)}`);
 
-      emptyEl.style.display = 'none';
-
-      // Sort by highest percentage spent
-      budgetList.sort((a, b) => b.pct - a.pct);
-      const top3 = budgetList.slice(0, 3);
-
-      top3.forEach(item => {
-        const row = document.createElement('div');
-        row.style.display = 'flex';
-        row.style.flexDirection = 'column';
-        row.style.gap = '4px';
-
-        let progressClass = 'progress-green';
-        if (item.pct >= 100) progressClass = 'progress-coral';
-        else if (item.pct >= 70) progressClass = 'progress-amber';
-
-        row.innerHTML = `
-          <div style="display: flex; justify-content: space-between; font-size: 13px;">
-            <span>${escapeHtml(item.cat.icon)} <strong>${escapeHtml(item.cat.name)}</strong></span>
-            <span class="tabular-nums" style="color: var(--text-secondary);">${formatMoney(item.spent)} / ${formatMoney(item.limitPaise)} (${item.pct}%)</span>
+        const balClass = balance < 0 ? 'negative' : 'positive';
+        tile.innerHTML = `
+          <div class="wallet-tile-top">
+            <span class="wallet-tile-name"><span>${pm.icon}</span><span>${escapeHtml(pm.label)}</span></span>
+            <span style="font-size: 11px; color: var(--text-secondary);">✎</span>
           </div>
-          <div class="progress-bar-bg">
-            <div class="progress-bar-fill ${progressClass}" style="width: ${Math.min(item.pct, 100)}%;"></div>
-          </div>
+          <div class="wallet-tile-balance ${balClass} tabular-nums">${formatMoney(balance)}</div>
         `;
-        container.appendChild(row);
+        tile.addEventListener('click', () => openWalletSheet(pm.id));
+        grid.appendChild(tile);
       });
     }
 
-    function renderHomeRecentTransactions(monthTxs) {
-      const container = document.getElementById('home-recent-tx-list');
-      const emptyEl = document.getElementById('home-recent-tx-empty');
-      container.innerHTML = '';
+    function renderHomeDebts() {
+      const borrowedListEl = document.getElementById('home-debts-borrowed-list');
+      const givenListEl = document.getElementById('home-debts-given-list');
+      const borrowedTotalEl = document.getElementById('home-debts-borrowed-total');
+      const givenTotalEl = document.getElementById('home-debts-given-total');
+      if (!borrowedListEl || !givenListEl) return;
 
-      if (monthTxs.length === 0) {
-        emptyEl.style.display = 'flex';
-        return;
-      }
+      const borrowed = (state.debts || []).filter(d => d.type === 'borrowed');
+      const given = (state.debts || []).filter(d => d.type === 'given');
 
-      emptyEl.style.display = 'none';
+      const borrowedSum = borrowed.reduce((s, d) => s + (d.amountPaise || 0), 0);
+      const givenSum = given.reduce((s, d) => s + (d.amountPaise || 0), 0);
 
-      // Sort newest first
-      const sorted = [...monthTxs].sort((a, b) => new Date(b.date) - new Date(a.date) || new Date(b.createdAt) - new Date(a.createdAt));
-      const top5 = sorted.slice(0, 5);
+      borrowedTotalEl.textContent = formatMoney(borrowedSum);
+      givenTotalEl.textContent = formatMoney(givenSum);
 
-      top5.forEach(tx => {
-        const cat = state.categories.find(c => c.id === tx.categoryId) || { name: 'Other', icon: '📌', color: '#95A5A6' };
-        const row = document.createElement('div');
-        row.className = 'tx-row';
-        row.innerHTML = `
-          <div class="tx-left">
-            <div class="tx-cat-icon" style="background-color: ${escapeHtml(cat.color)}20; color: ${escapeHtml(cat.color)};">
-              ${escapeHtml(cat.icon)}
+      function renderSubList(container, items, debtType) {
+        container.innerHTML = '';
+        if (items.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'debt-empty-mini';
+          empty.textContent = debtType === 'borrowed'
+            ? 'Nothing borrowed right now.'
+            : 'No money lent right now.';
+          container.appendChild(empty);
+          return;
+        }
+
+        items.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'debt-row';
+          const metaParts = [];
+          if (item.date) metaParts.push(formatShortDate(item.date));
+          if (item.note) metaParts.push(item.note);
+
+          row.innerHTML = `
+            <div class="debt-info">
+              <span class="debt-person">${escapeHtml(item.person)}</span>
+              ${metaParts.length ? `<span class="debt-meta">${escapeHtml(metaParts.join(' • '))}</span>` : ''}
             </div>
-            <div class="tx-details">
-              <span class="tx-primary-text">${escapeHtml(tx.note || cat.name)}</span>
-              <div class="tx-sub-row">
-                <span>${escapeHtml(cat.name)}</span>
-                <span>•</span>
-                <span class="badge badge-method">${escapeHtml(tx.paymentMethod)}</span>
-                <span>•</span>
-                <span>${formatShortDate(tx.date)}</span>
+            <div class="debt-right">
+              <span class="debt-amount ${debtType} tabular-nums">${formatMoney(item.amountPaise)}</span>
+              <div class="tx-actions-inline">
+                <button type="button" class="tx-mini-btn btn-debt-edit" aria-label="Edit entry">✏️</button>
+                <button type="button" class="tx-mini-btn btn-debt-del" aria-label="Delete entry">🗑️</button>
               </div>
             </div>
-          </div>
-          <div class="tx-right">
-            <span class="tx-amount ${tx.type === 'income' ? 'income' : 'expense'} tabular-nums">
-              ${formatMoney(tx.amountPaise, { showSign: true, signType: tx.type })}
-            </span>
-          </div>
-        `;
-        container.appendChild(row);
-      });
+          `;
+
+          row.querySelector('.btn-debt-edit').addEventListener('click', () => openEditDebtSheet(item.id));
+          row.querySelector('.btn-debt-del').addEventListener('click', () => deleteDebtWithUndo(item.id));
+          container.appendChild(row);
+        });
+      }
+
+      renderSubList(borrowedListEl, borrowed, 'borrowed');
+      renderSubList(givenListEl, given, 'given');
+    }
+
+    function updateNotesBellBadge() {
+      const badge = document.getElementById('notes-bell-badge');
+      if (!badge) return;
+      const activeCount = (state.notes || []).filter(n => !n.done).length;
+      if (activeCount > 0) {
+        badge.textContent = activeCount > 9 ? '9+' : String(activeCount);
+        badge.classList.add('visible');
+      } else {
+        badge.classList.remove('visible');
+      }
     }
 
     /* 9.2 Render History Screen */
@@ -3601,7 +4312,7 @@
       }
       if (f.paymentMethod !== 'all') {
         activeCount++;
-        createFilterPill(`Method: ${f.paymentMethod}`, () => { f.paymentMethod = 'all'; renderHistoryScreen(); });
+        createFilterPill(`Method: ${getPaymentMethodInfo(f.paymentMethod).label}`, () => { f.paymentMethod = 'all'; renderHistoryScreen(); });
       }
       if (f.dateFrom || f.dateTo) {
         activeCount++;
@@ -3685,7 +4396,8 @@
     }
 
     function createTransactionRowElement(tx) {
-      const cat = state.categories.find(c => c.id === tx.categoryId) || { name: 'Other', icon: '📌', color: '#95A5A6' };
+      const cat = state.categories.find(c => c.id === tx.categoryId) || { name: 'Others', icon: '📌', color: '#7F8C8D' };
+      const methodLabel = getPaymentMethodInfo(tx.paymentMethod).label;
 
       const swipeWrapper = document.createElement('div');
       swipeWrapper.className = 'swipe-container';
@@ -3704,14 +4416,14 @@
       fgRow.innerHTML = `
         <div class="tx-left">
           <div class="tx-cat-icon" style="background-color: ${escapeHtml(cat.color)}20; color: ${escapeHtml(cat.color)};">
-            ${escapeHtml(cat.icon)}
+            ${renderCategoryIconHtml(cat)}
           </div>
           <div class="tx-details">
             <span class="tx-primary-text">${escapeHtml(tx.note || cat.name)}</span>
             <div class="tx-sub-row">
               <span>${escapeHtml(cat.name)}</span>
               <span>•</span>
-              <span class="badge badge-method">${escapeHtml(tx.paymentMethod)}</span>
+              <span class="badge badge-method">${escapeHtml(methodLabel)}</span>
             </div>
           </div>
         </div>
@@ -3834,7 +4546,7 @@
         overallRemEl.textContent = 'Tap "Set Limit" to set';
       }
 
-      // Per-category budgets list
+      // Category spending compared against Overall Monthly Budget (same line model, sorted by highest spend)
       const container = document.getElementById('budgets-category-list');
       const emptyEl = document.getElementById('budgets-empty-state');
       container.innerHTML = '';
@@ -3846,68 +4558,82 @@
         }
       });
 
-      // Categories that have budget set
-      const budgetedCategories = [];
+      const categoryItems = [];
       state.categories.forEach(cat => {
         if (cat.type === 'expense') {
-          const limit = state.budgets.byCategory[cat.id] || 0;
-          budgetedCategories.push({
+          categoryItems.push({
             cat,
-            limit,
             spent: catSpent[cat.id] || 0
           });
         }
       });
 
-      // Filter to categories with limit or spending
-      const activeBudgetRows = budgetedCategories.filter(b => b.limit > 0);
+      // Include any legacy/orphan category present in transactions
+      Object.keys(catSpent).forEach(cid => {
+        if (!categoryItems.some(item => item.cat.id === cid)) {
+          categoryItems.push({
+            cat: { id: cid, name: 'Others', icon: '📌', color: '#7F8C8D' },
+            spent: catSpent[cid]
+          });
+        }
+      });
 
-      if (activeBudgetRows.length === 0 && (!overallLimit || overallLimit <= 0)) {
+      // Rearrange in descending order of spending (most spent first)
+      categoryItems.sort((a, b) => b.spent - a.spent || a.cat.name.localeCompare(b.cat.name));
+
+      const hasOverallBudget = Boolean(overallLimit && overallLimit > 0);
+      if (!hasOverallBudget && totalExpensePaise === 0) {
         emptyEl.style.display = 'flex';
       } else {
         emptyEl.style.display = 'none';
       }
 
-      budgetedCategories.forEach(item => {
+      const comparisonDenominator = hasOverallBudget ? overallLimit : totalExpensePaise;
+      const comparisonLabel = hasOverallBudget ? 'of monthly budget' : 'of month spend';
+
+      categoryItems.forEach(item => {
         const row = document.createElement('div');
-        row.className = 'budget-item-card';
+        row.className = 'overall-budget-card';
+        row.style.padding = '14px 16px';
+        row.style.gap = '10px';
 
-        const pct = item.limit > 0 ? Math.round((item.spent / item.limit) * 100) : 0;
+        const pct = comparisonDenominator > 0 ? Math.round((item.spent / comparisonDenominator) * 100) : 0;
         let progressClass = 'progress-green';
-        if (pct >= 100) progressClass = 'progress-coral';
-        else if (pct >= 70) progressClass = 'progress-amber';
+        let pctColor = 'var(--income)';
+        if (hasOverallBudget) {
+          if (pct >= 100) {
+            progressClass = 'progress-coral';
+            pctColor = 'var(--expense)';
+          } else if (pct >= 70) {
+            progressClass = 'progress-amber';
+            pctColor = 'var(--warning)';
+          }
+        } else if (item.spent === 0) {
+          pctColor = 'var(--text-secondary)';
+        }
 
-        const limitDisplay = item.limit > 0 ? formatMoney(item.limit) : 'Not set';
-        const remDisplay = item.limit > 0
-          ? (item.spent > item.limit ? `Exceeded by ${formatMoney(item.spent - item.limit)}` : `${formatMoney(item.limit - item.spent)} left`)
-          : 'Tap to set budget';
+        const budgetRightText = hasOverallBudget
+          ? `${formatMoney(item.spent)} / ${formatMoney(overallLimit)}`
+          : formatMoney(item.spent);
 
         row.innerHTML = `
           <div class="budget-item-top">
             <div class="budget-item-left">
-              <span style="font-size: 20px;">${escapeHtml(item.cat.icon)}</span>
-              <div>
-                <strong style="font-size: 14px; color: var(--text);">${escapeHtml(item.cat.name)}</strong>
-                <div style="font-size: 11px; color: var(--text-secondary);">${remDisplay}</div>
-              </div>
+              <span style="font-size: 20px; display: inline-flex; align-items: center;">${renderCategoryIconHtml(item.cat)}</span>
+              <strong style="font-size: 14px; color: var(--text);">${escapeHtml(item.cat.name)}</strong>
             </div>
-            <div style="text-align: right;">
-              <div class="budget-item-pct tabular-nums" style="color: ${item.limit > 0 ? (pct >= 100 ? 'var(--expense)' : (pct >= 70 ? 'var(--warning)' : 'var(--income)')) : 'var(--text-secondary)'};">
-                ${item.limit > 0 ? `${pct}%` : '—'}
-              </div>
-              <div style="font-size: 11px; color: var(--text-secondary);" class="tabular-nums">
-                ${formatMoney(item.spent)} / ${limitDisplay}
-              </div>
+            <div class="tabular-nums" style="font-size: 14px; font-weight: 700; color: var(--text);">
+              ${formatMoney(item.spent)}
             </div>
           </div>
-          <div class="progress-bar-bg">
-            <div class="progress-bar-fill ${progressClass}" style="width: ${item.limit > 0 ? Math.min(pct, 100) : 0}%;"></div>
+          <div class="progress-bar-bg" style="height: 10px;">
+            <div class="progress-bar-fill ${progressClass}" style="width: ${Math.min(pct, 100)}%;"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="budget-remaining-pill tabular-nums" style="color: ${pctColor};">${pct}% ${comparisonLabel}</span>
+            <span class="budget-remaining-pill tabular-nums" style="color: var(--text-secondary);">${budgetRightText}</span>
           </div>
         `;
-
-        row.addEventListener('click', () => {
-          openBudgetSheet(item.cat.id);
-        });
 
         container.appendChild(row);
       });
@@ -3921,6 +4647,7 @@
 
       let totalIncomePaise = 0;
       let totalExpensePaise = 0;
+      let dailyAvgEligibleExpensePaise = 0;
       let biggestExpensePaise = 0;
       let biggestExpenseNote = 'None';
       const catSpend = {};
@@ -3930,6 +4657,9 @@
           totalIncomePaise += tx.amountPaise;
         } else if (tx.type === 'expense') {
           totalExpensePaise += tx.amountPaise;
+          if (!isExcludedFromDailyAvg(tx.categoryId)) {
+            dailyAvgEligibleExpensePaise += tx.amountPaise;
+          }
           catSpend[tx.categoryId] = (catSpend[tx.categoryId] || 0) + tx.amountPaise;
           if (tx.amountPaise > biggestExpensePaise) {
             biggestExpensePaise = tx.amountPaise;
@@ -3971,7 +4701,9 @@
 
       // Card 3: Net Savings
       const netSavingsPaise = totalIncomePaise - totalExpensePaise;
-      const savingsRate = totalIncomePaise > 0 ? Math.round((netSavingsPaise / totalIncomePaise) * 100) : 0;
+      const savingsRate = totalIncomePaise > 0
+        ? Math.round((netSavingsPaise / totalIncomePaise) * 100)
+        : (totalExpensePaise > 0 ? -100 : 0);
       document.getElementById('report-stat-savings').textContent = formatMoney(netSavingsPaise);
       document.getElementById('report-stat-savings-rate').textContent = `${savingsRate}% savings rate`;
 
@@ -3986,16 +4718,16 @@
       });
       if (topCatId) {
         const cat = state.categories.find(c => c.id === topCatId);
-        document.getElementById('report-stat-top-cat').textContent = cat ? `${cat.icon} ${cat.name}` : 'Category';
+        document.getElementById('report-stat-top-cat').innerHTML = cat ? `${renderCategoryIconHtml(cat)} ${escapeHtml(cat.name)}` : 'Category';
         document.getElementById('report-stat-top-cat-amount').textContent = `${formatMoney(topCatPaise)} spent`;
       } else {
         document.getElementById('report-stat-top-cat').textContent = 'None';
-        document.getElementById('report-stat-top-cat-amount').textContent = '₹0.00 spent';
+        document.getElementById('report-stat-top-cat-amount').textContent = `${state.settings.currency || '₹'}0.00 spent`;
       }
 
-      // Card 5: Daily Avg Spend
-      const daysInMonth = new Date(state.ui.selectedMonth.getFullYear(), state.ui.selectedMonth.getMonth() + 1, 0).getDate();
-      const dailyAvgPaise = Math.round(totalExpensePaise / daysInMonth);
+      // Card 5: Daily Avg Spend (excludes Responsibilities, Health, Rent, Others)
+      const daysCounted = getCycleElapsedDays(state.ui.selectedMonth, state.settings.monthStartDay);
+      const dailyAvgPaise = Math.round(dailyAvgEligibleExpensePaise / daysCounted);
       document.getElementById('report-stat-daily-avg').textContent = formatMoney(dailyAvgPaise);
 
       // Card 6: Biggest Expense
@@ -4082,7 +4814,8 @@
       document.getElementById('tx-date-input').value = getLocalDateString(new Date());
 
       // Use last remembered payment method and category
-      selectedTxPaymentMethod = state.settings.lastPaymentMethod || 'cash';
+      const lastMethod = state.settings.lastPaymentMethod || 'cash';
+      selectedTxPaymentMethod = PAYMENT_METHODS.some(m => m.id === lastMethod) ? lastMethod : 'cash';
       updateTxMethodChipsUI();
 
       selectedTxCategoryId = state.settings.lastCategoryId || null;
@@ -4154,7 +4887,7 @@
         chip.type = 'button';
         chip.className = `category-chip ${cat.id === selectedTxCategoryId ? 'selected' : ''}`;
         chip.innerHTML = `
-          <span>${escapeHtml(cat.icon)}</span>
+          <span style="display: inline-flex; align-items: center;">${renderCategoryIconHtml(cat)}</span>
           <span class="chip-text">${escapeHtml(cat.name)}</span>
         `;
         chip.addEventListener('click', () => {
@@ -4409,7 +5142,7 @@
 
         row.innerHTML = `
           <div style="display: flex; align-items: center; gap: 8px;">
-            <span style="font-size: 18px;">${escapeHtml(cat.icon)}</span>
+            <span style="font-size: 18px; display: inline-flex; align-items: center;">${renderCategoryIconHtml(cat)}</span>
             <span class="cat-color-dot" style="background-color: ${escapeHtml(cat.color)};"></span>
             <div>
               <strong style="font-size: 13px; color: var(--text);">${escapeHtml(cat.name)}</strong>
@@ -4455,7 +5188,7 @@
       PRESET_ICONS.forEach(icon => {
         const item = document.createElement('div');
         item.className = `icon-picker-item ${icon === selectedCatIcon ? 'selected' : ''}`;
-        item.textContent = icon;
+        item.innerHTML = renderCategoryIconHtml(icon);
         item.addEventListener('click', () => {
           selectedCatIcon = icon;
           renderIconPalette();
@@ -4591,16 +5324,355 @@
     }
 
     /* ========================================================================
+       13B. WALLET BALANCE, BORROWED/LENT DEBTS, AND REMINDER NOTES CONTROLLERS
+       ======================================================================== */
+    function openWalletSheet(methodId) {
+      haptic();
+      const pm = getPaymentMethodInfo(methodId);
+      state.ui.editingWalletId = methodId;
+
+      const { txNet, balance } = computeWalletBalance(methodId);
+      document.getElementById('sheet-wallet-title').textContent = `Update ${pm.label} Balance`;
+      document.getElementById('sheet-wallet-icon').textContent = pm.icon;
+      document.getElementById('sheet-wallet-name').textContent = pm.label;
+      document.getElementById('sheet-wallet-tx-summary').textContent = `Net from transactions: ${formatMoney(txNet)}`;
+      document.getElementById('wallet-currency-prefix').textContent = state.settings.currency || '₹';
+      document.getElementById('wallet-balance-input').value = (balance / 100).toFixed(2);
+      document.getElementById('wallet-balance-error').classList.remove('show');
+
+      openSheet('sheet-wallet', 'sheet-wallet-backdrop');
+    }
+
+    async function handleSaveWallet() {
+      const methodId = state.ui.editingWalletId;
+      if (!methodId) return;
+
+      const raw = String(document.getElementById('wallet-balance-input').value || '').trim().replace(/,/g, '');
+      const num = parseFloat(raw);
+      if (raw === '' || isNaN(num) || !isFinite(num)) {
+        document.getElementById('wallet-balance-error').classList.add('show');
+        return;
+      }
+      document.getElementById('wallet-balance-error').classList.remove('show');
+
+      haptic();
+      const desiredPaise = Math.round(num * 100);
+      const { txNet } = computeWalletBalance(methodId);
+      // Store offset so balance = offset + txNet === desiredPaise
+      state.wallets[methodId] = desiredPaise - txNet;
+      await db.setSetting('wallets', state.wallets);
+
+      closeSheet('sheet-wallet', 'sheet-wallet-backdrop');
+      renderHomeWallets();
+      showToast(`${getPaymentMethodInfo(methodId).label} balance updated`);
+    }
+
+    async function handleResetWallet() {
+      const methodId = state.ui.editingWalletId;
+      if (!methodId) return;
+      haptic();
+      state.wallets[methodId] = 0;
+      await db.setSetting('wallets', state.wallets);
+      closeSheet('sheet-wallet', 'sheet-wallet-backdrop');
+      renderHomeWallets();
+      showToast(`${getPaymentMethodInfo(methodId).label} offset reset to 0`);
+    }
+
+    /* Borrowed & Lent (Debts) Controller */
+    let selectedDebtType = 'borrowed';
+
+    function updateDebtTypeToggleUI() {
+      document.querySelectorAll('#debt-type-toggle button').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-debt-type') === selectedDebtType);
+      });
+    }
+
+    function openAddDebtSheet() {
+      haptic();
+      state.ui.editingDebtId = null;
+      selectedDebtType = 'borrowed';
+      updateDebtTypeToggleUI();
+
+      document.getElementById('sheet-debt-title').textContent = 'Add Borrowed / Given';
+      document.getElementById('btn-sheet-debt-delete').style.display = 'none';
+      document.getElementById('debt-currency-prefix').textContent = state.settings.currency || '₹';
+      document.getElementById('debt-person-input').value = '';
+      document.getElementById('debt-amount-input').value = '';
+      document.getElementById('debt-date-input').value = getLocalDateString(new Date());
+      document.getElementById('debt-note-input').value = '';
+      document.getElementById('debt-person-error').classList.remove('show');
+      document.getElementById('debt-amount-error').classList.remove('show');
+
+      openSheet('sheet-debt', 'sheet-debt-backdrop');
+    }
+
+    function openEditDebtSheet(debtId) {
+      haptic();
+      const entry = (state.debts || []).find(d => d.id === debtId);
+      if (!entry) return;
+
+      state.ui.editingDebtId = entry.id;
+      selectedDebtType = entry.type || 'borrowed';
+      updateDebtTypeToggleUI();
+
+      document.getElementById('sheet-debt-title').textContent = 'Edit Borrowed / Given';
+      document.getElementById('btn-sheet-debt-delete').style.display = 'inline-flex';
+      document.getElementById('debt-currency-prefix').textContent = state.settings.currency || '₹';
+      document.getElementById('debt-person-input').value = entry.person || '';
+      document.getElementById('debt-amount-input').value = (entry.amountPaise / 100).toFixed(2);
+      document.getElementById('debt-date-input').value = entry.date || '';
+      document.getElementById('debt-note-input').value = entry.note || '';
+      document.getElementById('debt-person-error').classList.remove('show');
+      document.getElementById('debt-amount-error').classList.remove('show');
+
+      openSheet('sheet-debt', 'sheet-debt-backdrop');
+    }
+
+    async function handleSaveDebt() {
+      const person = document.getElementById('debt-person-input').value.trim();
+      const amountPaise = parseAmountInput(document.getElementById('debt-amount-input').value);
+      const dateVal = document.getElementById('debt-date-input').value;
+      const noteVal = document.getElementById('debt-note-input').value.trim();
+
+      let hasErr = false;
+      if (!person) {
+        document.getElementById('debt-person-error').classList.add('show');
+        hasErr = true;
+      } else {
+        document.getElementById('debt-person-error').classList.remove('show');
+      }
+
+      if (!amountPaise || amountPaise <= 0) {
+        document.getElementById('debt-amount-error').classList.add('show');
+        hasErr = true;
+      } else {
+        document.getElementById('debt-amount-error').classList.remove('show');
+      }
+
+      if (hasErr) return;
+
+      haptic();
+      const nowIso = new Date().toISOString();
+      if (state.ui.editingDebtId) {
+        const existing = state.debts.find(d => d.id === state.ui.editingDebtId);
+        if (existing) {
+          existing.type = selectedDebtType;
+          existing.person = person;
+          existing.amountPaise = amountPaise;
+          existing.date = dateVal;
+          existing.note = noteVal;
+          existing.updatedAt = nowIso;
+        }
+        showToast('Entry updated');
+      } else {
+        state.debts.unshift({
+          id: generateUUID(),
+          type: selectedDebtType,
+          person,
+          amountPaise,
+          date: dateVal,
+          note: noteVal,
+          createdAt: nowIso,
+          updatedAt: nowIso
+        });
+        showToast('Entry saved');
+      }
+
+      await db.setSetting('debts', state.debts);
+      closeSheet('sheet-debt', 'sheet-debt-backdrop');
+      renderHomeDebts();
+    }
+
+    function deleteDebtWithUndo(debtId) {
+      haptic();
+      const idx = state.debts.findIndex(d => d.id === debtId);
+      if (idx === -1) return;
+
+      const removed = state.debts[idx];
+      state.debts.splice(idx, 1);
+      renderHomeDebts();
+
+      showToast('Entry deleted', {
+        duration: 5000,
+        actionText: 'Undo',
+        onAction: async () => {
+          state.debts.splice(idx, 0, removed);
+          await db.setSetting('debts', state.debts);
+          renderHomeDebts();
+          showToast('Entry restored');
+        },
+        onTimeout: async () => {
+          await db.setSetting('debts', state.debts);
+        }
+      });
+    }
+
+    /* Reminders & Notes (Due Date) Controller */
+    function openNotesSheet() {
+      haptic();
+      resetNoteForm();
+      renderNotesList();
+      openSheet('sheet-notes', 'sheet-notes-backdrop');
+    }
+
+    function resetNoteForm() {
+      state.ui.editingNoteId = null;
+      document.getElementById('note-form-heading').textContent = 'Add Reminder / Due Date';
+      document.getElementById('note-text-input').value = '';
+      document.getElementById('note-due-input').value = '';
+      document.getElementById('note-text-error').classList.remove('show');
+      document.getElementById('btn-save-note').textContent = 'Add Note';
+      document.getElementById('btn-cancel-edit-note').style.display = 'none';
+    }
+
+    function startEditNote(noteId) {
+      const note = state.notes.find(n => n.id === noteId);
+      if (!note) return;
+      state.ui.editingNoteId = note.id;
+      document.getElementById('note-form-heading').textContent = 'Edit Reminder';
+      document.getElementById('note-text-input').value = note.text || '';
+      document.getElementById('note-due-input').value = note.dueDate || '';
+      document.getElementById('note-text-error').classList.remove('show');
+      document.getElementById('btn-save-note').textContent = 'Update Note';
+      document.getElementById('btn-cancel-edit-note').style.display = 'block';
+    }
+
+    async function handleSaveNote() {
+      const text = document.getElementById('note-text-input').value.trim();
+      const dueDate = document.getElementById('note-due-input').value;
+
+      if (!text) {
+        document.getElementById('note-text-error').classList.add('show');
+        return;
+      }
+      document.getElementById('note-text-error').classList.remove('show');
+
+      haptic();
+      const nowIso = new Date().toISOString();
+      if (state.ui.editingNoteId) {
+        const existing = state.notes.find(n => n.id === state.ui.editingNoteId);
+        if (existing) {
+          existing.text = text;
+          existing.dueDate = dueDate;
+          existing.updatedAt = nowIso;
+        }
+        showToast('Reminder updated');
+      } else {
+        state.notes.unshift({
+          id: generateUUID(),
+          text,
+          dueDate,
+          done: false,
+          createdAt: nowIso,
+          updatedAt: nowIso
+        });
+        showToast('Reminder added');
+      }
+
+      await db.setSetting('notes', state.notes);
+      resetNoteForm();
+      renderNotesList();
+      updateNotesBellBadge();
+    }
+
+    async function toggleNoteDone(noteId) {
+      const note = state.notes.find(n => n.id === noteId);
+      if (!note) return;
+      haptic();
+      note.done = !note.done;
+      note.updatedAt = new Date().toISOString();
+      await db.setSetting('notes', state.notes);
+      renderNotesList();
+      updateNotesBellBadge();
+    }
+
+    async function deleteNote(noteId) {
+      haptic();
+      state.notes = state.notes.filter(n => n.id !== noteId);
+      await db.setSetting('notes', state.notes);
+      renderNotesList();
+      updateNotesBellBadge();
+      showToast('Reminder deleted');
+    }
+
+    function renderNotesList() {
+      const container = document.getElementById('notes-list-container');
+      const emptyEl = document.getElementById('notes-empty-state');
+      if (!container || !emptyEl) return;
+
+      container.innerHTML = '';
+      const notes = [...(state.notes || [])];
+
+      if (notes.length === 0) {
+        emptyEl.style.display = 'flex';
+        return;
+      }
+      emptyEl.style.display = 'none';
+
+      const todayStr = getLocalDateString(new Date());
+
+      // Sort: active before done, then earliest due date first
+      notes.sort((a, b) => {
+        if (Boolean(a.done) !== Boolean(b.done)) return a.done ? 1 : -1;
+        if (a.dueDate && b.dueDate) return a.dueDate.localeCompare(b.dueDate);
+        if (a.dueDate) return -1;
+        if (b.dueDate) return 1;
+        return (b.createdAt || '').localeCompare(a.createdAt || '');
+      });
+
+      notes.forEach(note => {
+        const row = document.createElement('div');
+        row.className = `note-row ${note.done ? 'done' : ''}`;
+
+        let dueBadgeHtml = '';
+        if (note.dueDate) {
+          let cls = 'upcoming';
+          let label = `Due ${formatShortDate(note.dueDate)}`;
+          if (!note.done) {
+            if (note.dueDate < todayStr) {
+              cls = 'overdue';
+              label = `Overdue • ${formatShortDate(note.dueDate)}`;
+            } else if (note.dueDate === todayStr) {
+              cls = 'today';
+              label = 'Due Today';
+            }
+          }
+          dueBadgeHtml = `<span class="note-due-pill ${cls}">📅 ${escapeHtml(label)}</span>`;
+        }
+
+        row.innerHTML = `
+          <input type="checkbox" class="note-check" aria-label="Mark reminder done" ${note.done ? 'checked' : ''}>
+          <div class="note-content">
+            <span class="note-title">${escapeHtml(note.text)}</span>
+            ${dueBadgeHtml}
+          </div>
+          <div class="tx-actions-inline">
+            <button type="button" class="tx-mini-btn btn-note-edit" aria-label="Edit reminder">✏️</button>
+            <button type="button" class="tx-mini-btn btn-note-del" aria-label="Delete reminder">🗑️</button>
+          </div>
+        `;
+
+        row.querySelector('.note-check').addEventListener('change', () => toggleNoteDone(note.id));
+        row.querySelector('.btn-note-edit').addEventListener('click', () => startEditNote(note.id));
+        row.querySelector('.btn-note-del').addEventListener('click', () => deleteNote(note.id));
+        container.appendChild(row);
+      });
+    }
+
+    /* ========================================================================
        14. BACKUP, RESTORE & SAMPLE DATA
        ======================================================================== */
     async function exportBackupJSON() {
       haptic();
       const backupData = {
-        version: 1,
+        version: 2,
         exportedAt: new Date().toISOString(),
         settings: state.settings,
         categories: state.categories,
         budgets: state.budgets,
+        wallets: state.wallets,
+        debts: state.debts,
+        notes: state.notes,
         transactions: state.transactions,
         meta: state.meta
       };
@@ -4654,10 +5726,22 @@
             if (imported.budgets) {
               state.budgets = imported.budgets;
             }
+            if (imported.wallets) {
+              state.wallets = { cash: 0, upi: 0, gp_lite: 0, pe_lite: 0, ...imported.wallets };
+            }
+            if (Array.isArray(imported.debts)) {
+              state.debts = imported.debts;
+            }
+            if (Array.isArray(imported.notes)) {
+              state.notes = imported.notes;
+            }
             if (imported.settings) {
               state.settings = { ...state.settings, ...imported.settings };
             }
+            state.meta.version = imported.version || 1;
             state.meta.lastBackup = new Date().toISOString();
+
+            await migrateDataIfNeeded();
 
             // Persist into IndexedDB
             await db.clearAllTransactions();
@@ -4666,6 +5750,9 @@
             }
             await db.setSetting('categories', state.categories);
             await db.setSetting('budgets', state.budgets);
+            await db.setSetting('wallets', state.wallets);
+            await db.setSetting('debts', state.debts);
+            await db.setSetting('notes', state.notes);
             await db.setSetting('settings', state.settings);
             await db.setMeta('lastBackup', state.meta.lastBackup);
 
@@ -4701,59 +5788,56 @@
 
           const sampleTxs = [
             // Current Month
-            { id: generateUUID(), type: 'income', amountPaise: 3200000, categoryId: 'inc_salary', date: makeDate(0, 1), paymentMethod: 'bank', note: 'Monthly Salary' },
-            { id: generateUUID(), type: 'expense', amountPaise: 1050000, categoryId: 'exp_rent', date: makeDate(0, 2), paymentMethod: 'bank', note: 'Apartment Rent' },
-            { id: generateUUID(), type: 'expense', amountPaise: 145000, categoryId: 'exp_bills', date: makeDate(0, 3), paymentMethod: 'upi', note: 'Electricity Bill' },
-            { id: generateUUID(), type: 'expense', amountPaise: 89900, categoryId: 'exp_bills', date: makeDate(0, 4), paymentMethod: 'card', note: 'Wi-Fi Broadband Bill' },
-            { id: generateUUID(), type: 'expense', amountPaise: 245000, categoryId: 'exp_shopping', date: makeDate(0, 5), paymentMethod: 'card', note: 'DMart Monthly Groceries' },
-            { id: generateUUID(), type: 'expense', amountPaise: 18000, categoryId: 'exp_food', date: makeDate(0, 6), paymentMethod: 'upi', note: 'Lunch at canteen' },
+            { id: generateUUID(), type: 'income', amountPaise: 3200000, categoryId: 'inc_salary', date: makeDate(0, 1), paymentMethod: 'upi', note: 'Monthly Salary' },
+            { id: generateUUID(), type: 'expense', amountPaise: 1050000, categoryId: 'exp_rent', date: makeDate(0, 2), paymentMethod: 'upi', note: 'Apartment Rent' },
+            { id: generateUUID(), type: 'expense', amountPaise: 145000, categoryId: 'exp_utilities', date: makeDate(0, 3), paymentMethod: 'upi', note: 'Electricity Bill' },
+            { id: generateUUID(), type: 'expense', amountPaise: 89900, categoryId: 'exp_utilities', date: makeDate(0, 4), paymentMethod: 'gp_lite', note: 'Wi-Fi Broadband Bill' },
+            { id: generateUUID(), type: 'expense', amountPaise: 245000, categoryId: 'exp_shopping', date: makeDate(0, 5), paymentMethod: 'upi', note: 'DMart Monthly Groceries' },
+            { id: generateUUID(), type: 'expense', amountPaise: 18000, categoryId: 'exp_food', date: makeDate(0, 6), paymentMethod: 'gp_lite', note: 'Fresh Vegetables & Groceries' },
             { id: generateUUID(), type: 'expense', amountPaise: 8000, categoryId: 'exp_transport', date: makeDate(0, 7), paymentMethod: 'cash', note: 'Auto to college' },
-            { id: generateUUID(), type: 'expense', amountPaise: 42000, categoryId: 'exp_food', date: makeDate(0, 8), paymentMethod: 'upi', note: 'Swiggy Dinner Order' },
+            { id: generateUUID(), type: 'expense', amountPaise: 42000, categoryId: 'exp_outside_food', date: makeDate(0, 8), paymentMethod: 'pe_lite', note: 'Swiggy Dinner Order' },
             { id: generateUUID(), type: 'expense', amountPaise: 50000, categoryId: 'exp_transport', date: makeDate(0, 9), paymentMethod: 'upi', note: 'Metro card recharge' },
-            { id: generateUUID(), type: 'income', amountPaise: 750000, categoryId: 'inc_freelance', date: makeDate(0, 10), paymentMethod: 'bank', note: 'Frontend freelance project' },
+            { id: generateUUID(), type: 'income', amountPaise: 750000, categoryId: 'inc_freelance', date: makeDate(0, 10), paymentMethod: 'upi', note: 'Frontend freelance project' },
             { id: generateUUID(), type: 'expense', amountPaise: 62000, categoryId: 'exp_health', date: makeDate(0, 11), paymentMethod: 'upi', note: 'Multivitamins & Pharmacy' },
-            { id: generateUUID(), type: 'expense', amountPaise: 12000, categoryId: 'exp_food', date: makeDate(0, 12), paymentMethod: 'cash', note: 'Coffee and snacks' },
-            { id: generateUUID(), type: 'expense', amountPaise: 54000, categoryId: 'exp_entertainment', date: makeDate(0, 13), paymentMethod: 'card', note: 'Movie Tickets' },
-            { id: generateUUID(), type: 'expense', amountPaise: 40000, categoryId: 'exp_transport', date: makeDate(0, 14), paymentMethod: 'upi', note: 'Petrol for bike' },
+            { id: generateUUID(), type: 'expense', amountPaise: 12000, categoryId: 'exp_outside_food', date: makeDate(0, 12), paymentMethod: 'cash', note: 'Coffee and snacks' },
+            { id: generateUUID(), type: 'expense', amountPaise: 54000, categoryId: 'exp_entertainment', date: makeDate(0, 13), paymentMethod: 'gp_lite', note: 'Movie Tickets' },
+            { id: generateUUID(), type: 'expense', amountPaise: 40000, categoryId: 'exp_responsibilities', date: makeDate(0, 14), paymentMethod: 'upi', note: 'Sent home' },
 
             // Previous Month (1 month ago)
-            { id: generateUUID(), type: 'income', amountPaise: 3200000, categoryId: 'inc_salary', date: makeDate(1, 1), paymentMethod: 'bank', note: 'Monthly Salary' },
-            { id: generateUUID(), type: 'expense', amountPaise: 1050000, categoryId: 'exp_rent', date: makeDate(1, 2), paymentMethod: 'bank', note: 'Apartment Rent' },
-            { id: generateUUID(), type: 'expense', amountPaise: 132000, categoryId: 'exp_bills', date: makeDate(1, 3), paymentMethod: 'upi', note: 'Electricity Bill' },
-            { id: generateUUID(), type: 'expense', amountPaise: 49900, categoryId: 'exp_bills', date: makeDate(1, 4), paymentMethod: 'upi', note: 'Mobile Postpaid Recharge' },
-            { id: generateUUID(), type: 'expense', amountPaise: 219900, categoryId: 'exp_shopping', date: makeDate(1, 6), paymentMethod: 'card', note: 'Running shoes' },
-            { id: generateUUID(), type: 'expense', amountPaise: 85000, categoryId: 'exp_food', date: makeDate(1, 8), paymentMethod: 'upi', note: 'Dinner with friends' },
+            { id: generateUUID(), type: 'income', amountPaise: 3200000, categoryId: 'inc_salary', date: makeDate(1, 1), paymentMethod: 'upi', note: 'Monthly Salary' },
+            { id: generateUUID(), type: 'expense', amountPaise: 1050000, categoryId: 'exp_rent', date: makeDate(1, 2), paymentMethod: 'upi', note: 'Apartment Rent' },
+            { id: generateUUID(), type: 'expense', amountPaise: 132000, categoryId: 'exp_utilities', date: makeDate(1, 3), paymentMethod: 'upi', note: 'Electricity Bill' },
+            { id: generateUUID(), type: 'expense', amountPaise: 49900, categoryId: 'exp_utilities', date: makeDate(1, 4), paymentMethod: 'pe_lite', note: 'Mobile Postpaid Recharge' },
+            { id: generateUUID(), type: 'expense', amountPaise: 219900, categoryId: 'exp_shopping', date: makeDate(1, 6), paymentMethod: 'upi', note: 'Running shoes' },
+            { id: generateUUID(), type: 'expense', amountPaise: 85000, categoryId: 'exp_outside_food', date: makeDate(1, 8), paymentMethod: 'upi', note: 'Dinner with friends' },
             { id: generateUUID(), type: 'expense', amountPaise: 25000, categoryId: 'exp_transport', date: makeDate(1, 10), paymentMethod: 'cash', note: 'Bus pass' },
             { id: generateUUID(), type: 'income', amountPaise: 200000, categoryId: 'inc_gift', date: makeDate(1, 12), paymentMethod: 'upi', note: 'Birthday gift from uncle' },
-            { id: generateUUID(), type: 'expense', amountPaise: 150000, categoryId: 'exp_education', date: makeDate(1, 15), paymentMethod: 'card', note: 'Online Certification Course' },
-            { id: generateUUID(), type: 'expense', amountPaise: 26000, categoryId: 'exp_food', date: makeDate(1, 17), paymentMethod: 'cash', note: 'Fruit market' },
-            { id: generateUUID(), type: 'expense', amountPaise: 49900, categoryId: 'exp_entertainment', date: makeDate(1, 19), paymentMethod: 'card', note: 'Netflix Subscription' },
+            { id: generateUUID(), type: 'expense', amountPaise: 150000, categoryId: 'exp_responsibilities', date: makeDate(1, 15), paymentMethod: 'upi', note: 'Family support' },
+            { id: generateUUID(), type: 'expense', amountPaise: 26000, categoryId: 'exp_food', date: makeDate(1, 17), paymentMethod: 'cash', note: 'Organic fruit market' },
+            { id: generateUUID(), type: 'expense', amountPaise: 49900, categoryId: 'exp_entertainment', date: makeDate(1, 19), paymentMethod: 'gp_lite', note: 'Netflix Subscription' },
             { id: generateUUID(), type: 'expense', amountPaise: 65000, categoryId: 'exp_transport', date: makeDate(1, 22), paymentMethod: 'upi', note: 'Cab to airport' },
-            { id: generateUUID(), type: 'expense', amountPaise: 80000, categoryId: 'exp_health', date: makeDate(1, 25), paymentMethod: 'card', note: 'Dental checkup' },
-            { id: generateUUID(), type: 'expense', amountPaise: 160000, categoryId: 'exp_food', date: makeDate(1, 28), paymentMethod: 'card', note: 'Family dinner' },
+            { id: generateUUID(), type: 'expense', amountPaise: 80000, categoryId: 'exp_health', date: makeDate(1, 25), paymentMethod: 'upi', note: 'Dental checkup' },
+            { id: generateUUID(), type: 'expense', amountPaise: 160000, categoryId: 'exp_outside_food', date: makeDate(1, 28), paymentMethod: 'upi', note: 'Family dinner' },
 
             // Two Months Ago
-            { id: generateUUID(), type: 'income', amountPaise: 3200000, categoryId: 'inc_salary', date: makeDate(2, 1), paymentMethod: 'bank', note: 'Monthly Salary' },
-            { id: generateUUID(), type: 'expense', amountPaise: 1050000, categoryId: 'exp_rent', date: makeDate(2, 2), paymentMethod: 'bank', note: 'Apartment Rent' },
-            { id: generateUUID(), type: 'expense', amountPaise: 160000, categoryId: 'exp_bills', date: makeDate(2, 3), paymentMethod: 'upi', note: 'Electricity Bill' },
-            { id: generateUUID(), type: 'expense', amountPaise: 89900, categoryId: 'exp_bills', date: makeDate(2, 4), paymentMethod: 'card', note: 'Wi-Fi Broadband Bill' },
-            { id: generateUUID(), type: 'expense', amountPaise: 185000, categoryId: 'exp_shopping', date: makeDate(2, 7), paymentMethod: 'card', note: 'Winter Jacket' },
-            { id: generateUUID(), type: 'expense', amountPaise: 22000, categoryId: 'exp_transport', date: makeDate(2, 9), paymentMethod: 'upi', note: 'Uber ride' },
-            { id: generateUUID(), type: 'income', amountPaise: 1200000, categoryId: 'inc_freelance', date: makeDate(2, 11), paymentMethod: 'bank', note: 'UI Design Contract' },
-            { id: generateUUID(), type: 'expense', amountPaise: 32000, categoryId: 'exp_bills', date: makeDate(2, 14), paymentMethod: 'cash', note: 'Water Bill' },
-            { id: generateUUID(), type: 'expense', amountPaise: 120000, categoryId: 'exp_entertainment', date: makeDate(2, 16), paymentMethod: 'card', note: 'Weekend Concert' },
-            { id: generateUUID(), type: 'expense', amountPaise: 95000, categoryId: 'exp_bills', date: makeDate(2, 19), paymentMethod: 'cash', note: 'LPG Cylinder refill' },
-            { id: generateUUID(), type: 'expense', amountPaise: 68000, categoryId: 'exp_shopping', date: makeDate(2, 21), paymentMethod: 'upi', note: 'Books & stationery' },
+            { id: generateUUID(), type: 'income', amountPaise: 3200000, categoryId: 'inc_salary', date: makeDate(2, 1), paymentMethod: 'upi', note: 'Monthly Salary' },
+            { id: generateUUID(), type: 'expense', amountPaise: 1050000, categoryId: 'exp_rent', date: makeDate(2, 2), paymentMethod: 'upi', note: 'Apartment Rent' },
+            { id: generateUUID(), type: 'expense', amountPaise: 160000, categoryId: 'exp_utilities', date: makeDate(2, 3), paymentMethod: 'upi', note: 'Electricity Bill' },
+            { id: generateUUID(), type: 'expense', amountPaise: 89900, categoryId: 'exp_utilities', date: makeDate(2, 4), paymentMethod: 'gp_lite', note: 'Wi-Fi Broadband Bill' },
+            { id: generateUUID(), type: 'expense', amountPaise: 185000, categoryId: 'exp_shopping', date: makeDate(2, 7), paymentMethod: 'upi', note: 'Winter Jacket' },
+            { id: generateUUID(), type: 'expense', amountPaise: 22000, categoryId: 'exp_transport', date: makeDate(2, 9), paymentMethod: 'pe_lite', note: 'Uber ride' },
+            { id: generateUUID(), type: 'income', amountPaise: 1200000, categoryId: 'inc_freelance', date: makeDate(2, 11), paymentMethod: 'upi', note: 'UI Design Contract' },
+            { id: generateUUID(), type: 'expense', amountPaise: 32000, categoryId: 'exp_utilities', date: makeDate(2, 14), paymentMethod: 'cash', note: 'Water Bill' },
+            { id: generateUUID(), type: 'expense', amountPaise: 120000, categoryId: 'exp_entertainment', date: makeDate(2, 16), paymentMethod: 'upi', note: 'Weekend Concert' },
+            { id: generateUUID(), type: 'expense', amountPaise: 95000, categoryId: 'exp_utilities', date: makeDate(2, 19), paymentMethod: 'cash', note: 'LPG Cylinder refill' },
+            { id: generateUUID(), type: 'expense', amountPaise: 68000, categoryId: 'exp_other', date: makeDate(2, 21), paymentMethod: 'upi', note: 'Books & stationery' },
             { id: generateUUID(), type: 'expense', amountPaise: 45000, categoryId: 'exp_health', date: makeDate(2, 24), paymentMethod: 'upi', note: 'Pharmacy medicines' },
-            { id: generateUUID(), type: 'income', amountPaise: 350000, categoryId: 'inc_gift', date: makeDate(2, 26), paymentMethod: 'bank', note: 'Bonus gift' },
-            { id: generateUUID(), type: 'expense', amountPaise: 75000, categoryId: 'exp_shopping', date: makeDate(2, 28), paymentMethod: 'card', note: 'Home decor items' }
+            { id: generateUUID(), type: 'income', amountPaise: 350000, categoryId: 'inc_gift', date: makeDate(2, 26), paymentMethod: 'upi', note: 'Bonus gift' },
+            { id: generateUUID(), type: 'expense', amountPaise: 75000, categoryId: 'exp_shopping', date: makeDate(2, 28), paymentMethod: 'pe_lite', note: 'Home decor items' }
           ];
 
-          // Set default budgets if empty
+          // Set default overall budget if empty
           if (!state.budgets.overall) state.budgets.overall = 4000000; // 40,000 INR
-          if (!state.budgets.byCategory['exp_food']) state.budgets.byCategory['exp_food'] = 500000; // 5,000 INR
-          if (!state.budgets.byCategory['exp_transport']) state.budgets.byCategory['exp_transport'] = 250000; // 2,500 INR
-          if (!state.budgets.byCategory['exp_shopping']) state.budgets.byCategory['exp_shopping'] = 400000; // 4,000 INR
 
           for (const tx of sampleTxs) {
             tx.createdAt = new Date().toISOString();
@@ -4802,6 +5886,9 @@
         state.transactions = [];
         state.categories = [...DEFAULT_CATEGORIES];
         state.budgets = { overall: null, byCategory: {} };
+        state.wallets = { cash: 0, upi: 0, gp_lite: 0, pe_lite: 0 };
+        state.debts = [];
+        state.notes = [];
         state.settings = {
           name: 'there',
           currency: '₹',
@@ -4811,11 +5898,15 @@
           lastPaymentMethod: 'cash',
           lastCategoryId: null
         };
-        state.meta = { version: 1, lastBackup: null, shownAlerts: {} };
+        state.meta = { version: 2, lastBackup: null, shownAlerts: {} };
 
         await db.setSetting('categories', state.categories);
         await db.setSetting('budgets', state.budgets);
+        await db.setSetting('wallets', state.wallets);
+        await db.setSetting('debts', state.debts);
+        await db.setSetting('notes', state.notes);
         await db.setSetting('settings', state.settings);
+        await db.setMeta('version', 2);
         await db.setMeta('shownAlerts', {});
         await db.setMeta('lastBackup', null);
 
@@ -4918,9 +6009,49 @@
       document.getElementById('btn-reports-prev-month').addEventListener('click', () => changeMonth(-1));
       document.getElementById('btn-reports-next-month').addEventListener('click', () => changeMonth(1));
 
-      // Home Screen Links
-      document.getElementById('btn-home-view-budgets').addEventListener('click', () => switchTab('budgets'));
-      document.getElementById('btn-home-see-all-tx').addEventListener('click', () => switchTab('history'));
+      // Notes / Reminders Bell Icon
+      document.getElementById('btn-open-notes').addEventListener('click', openNotesSheet);
+      document.getElementById('btn-close-notes-sheet').addEventListener('click', () => {
+        closeSheet('sheet-notes', 'sheet-notes-backdrop');
+      });
+      document.getElementById('sheet-notes-backdrop').addEventListener('click', () => {
+        closeSheet('sheet-notes', 'sheet-notes-backdrop');
+      });
+      document.getElementById('btn-save-note').addEventListener('click', handleSaveNote);
+      document.getElementById('btn-cancel-edit-note').addEventListener('click', resetNoteForm);
+
+      // Wallet Sheet Controls
+      document.getElementById('btn-close-wallet-sheet').addEventListener('click', () => {
+        closeSheet('sheet-wallet', 'sheet-wallet-backdrop');
+      });
+      document.getElementById('sheet-wallet-backdrop').addEventListener('click', () => {
+        closeSheet('sheet-wallet', 'sheet-wallet-backdrop');
+      });
+      document.getElementById('btn-save-wallet').addEventListener('click', handleSaveWallet);
+      document.getElementById('btn-reset-wallet').addEventListener('click', handleResetWallet);
+
+      // Borrowed & Lent (Debt) Sheet Controls
+      document.getElementById('btn-add-debt').addEventListener('click', openAddDebtSheet);
+      document.getElementById('btn-close-debt-sheet').addEventListener('click', () => {
+        closeSheet('sheet-debt', 'sheet-debt-backdrop');
+      });
+      document.getElementById('sheet-debt-backdrop').addEventListener('click', () => {
+        closeSheet('sheet-debt', 'sheet-debt-backdrop');
+      });
+      document.getElementById('btn-save-debt').addEventListener('click', handleSaveDebt);
+      document.getElementById('btn-sheet-debt-delete').addEventListener('click', () => {
+        if (state.ui.editingDebtId) {
+          const id = state.ui.editingDebtId;
+          closeSheet('sheet-debt', 'sheet-debt-backdrop');
+          deleteDebtWithUndo(id);
+        }
+      });
+      document.querySelectorAll('#debt-type-toggle button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedDebtType = btn.getAttribute('data-debt-type');
+          updateDebtTypeToggleUI();
+        });
+      });
 
       // History Search & Clear
       const searchInput = document.getElementById('history-search-input');
@@ -5149,6 +6280,9 @@
           closeSheet('sheet-transaction', 'sheet-tx-backdrop');
           closeSheet('sheet-filter', 'sheet-filter-backdrop');
           closeSheet('sheet-budget', 'sheet-budget-backdrop');
+          closeSheet('sheet-wallet', 'sheet-wallet-backdrop');
+          closeSheet('sheet-debt', 'sheet-debt-backdrop');
+          closeSheet('sheet-notes', 'sheet-notes-backdrop');
           closeModal('modal-manage-categories');
           closeModal('modal-confirm');
           document.getElementById('screen-settings').classList.remove('open');
@@ -5198,7 +6332,7 @@
         const isChecked = f.categories.includes(cat.id);
         label.innerHTML = `
           <input type="checkbox" value="${escapeHtml(cat.id)}" ${isChecked ? 'checked' : ''}>
-          <span>${escapeHtml(cat.icon)} ${escapeHtml(cat.name)}</span>
+          <span style="display: inline-flex; align-items: center; gap: 4px;">${renderCategoryIconHtml(cat)} ${escapeHtml(cat.name)}</span>
         `;
         catContainer.appendChild(label);
       });
@@ -5287,13 +6421,13 @@
       }).catch(err => {
         console.warn('[PWA] Service worker registration failed:', err);
       });
-    }
 
-    navigator.serviceWorker.addEventListener('message', e => {
-      if (e.data?.type === 'SW_UPDATE_AVAILABLE') {
-        showUpdateToast();
-      }
-    });
+      navigator.serviceWorker.addEventListener('message', e => {
+        if (e.data?.type === 'SW_UPDATE_AVAILABLE') {
+          showUpdateToast();
+        }
+      });
+    }
 
     // Request persistent storage
     if (navigator.storage && navigator.storage.persist) {
@@ -5325,8 +6459,54 @@
     }
 
     /* ========================================================================
-       18. APPLICATION BOOTSTRAP
+       18. SCHEMA MIGRATION & APPLICATION BOOTSTRAP
        ======================================================================== */
+    async function migrateDataIfNeeded() {
+      const currentVersion = Number(state.meta.version || 1);
+      if (currentVersion >= 2) return;
+
+      // 1. Remap legacy 'exp_bills' transactions to 'exp_utilities'
+      let txChanged = false;
+      for (const tx of state.transactions) {
+        if (tx.categoryId === 'exp_bills') {
+          tx.categoryId = 'exp_utilities';
+          await db.putTransaction(tx);
+          txChanged = true;
+        }
+      }
+
+      // 2. Check if legacy 'exp_education' actually has transactions
+      const hasEduTxs = state.transactions.some(t => t.categoryId === 'exp_education');
+
+      // 3. Build updated categories preserving any custom categories created by the user
+      const defaultIds = new Set(DEFAULT_CATEGORIES.map(c => c.id));
+      const legacyHandledIds = new Set(['exp_bills', 'exp_education']);
+      const customCats = (state.categories || []).filter(c => !defaultIds.has(c.id) && !legacyHandledIds.has(c.id));
+
+      const migratedCategories = [...DEFAULT_CATEGORIES];
+      if (hasEduTxs) {
+        const eduCat = (state.categories || []).find(c => c.id === 'exp_education') ||
+          { id: 'exp_education', name: 'Education', type: 'expense', color: '#2ECC71', icon: '📚' };
+        migratedCategories.push(eduCat);
+      }
+      migratedCategories.push(...customCats);
+      state.categories = migratedCategories;
+
+      // 4. Update lastPaymentMethod if it was legacy 'card' or 'bank'
+      if (!PAYMENT_METHODS.some(m => m.id === state.settings.lastPaymentMethod)) {
+        state.settings.lastPaymentMethod = 'upi';
+        await db.setSetting('settings', state.settings);
+      }
+
+      state.meta.version = 2;
+      await db.setSetting('categories', state.categories);
+      await db.setMeta('version', 2);
+
+      if (txChanged) {
+        console.log('[Migration] Migrated v1 transactions and categories to v2.');
+      }
+    }
+
     async function initApp() {
       // 1. Initialize Database
       await db.init();
@@ -5359,13 +6539,37 @@
         state.categories = savedCategories;
       }
 
-      // 4. Load Budgets
+      // 4. Load Budgets, Wallets, Debts, Notes
       const savedBudgets = await db.getSetting('budgets');
       if (savedBudgets) {
         state.budgets = savedBudgets;
       }
+      const savedWallets = await db.getSetting('wallets');
+      if (savedWallets && typeof savedWallets === 'object') {
+        state.wallets = { cash: 0, upi: 0, gp_lite: 0, pe_lite: 0, ...savedWallets };
+      }
+      const savedDebts = await db.getSetting('debts');
+      if (Array.isArray(savedDebts)) {
+        state.debts = savedDebts;
+      }
+      const savedNotes = await db.getSetting('notes');
+      if (Array.isArray(savedNotes)) {
+        state.notes = savedNotes;
+      }
 
       // 5. Load Meta
+      const savedVersion = await db.getMeta('version', null);
+      if (savedVersion !== null) {
+        state.meta.version = savedVersion;
+      } else if (Array.isArray(savedCategories) && savedCategories.length > 0) {
+        // Existing v1 install before version key was saved in meta
+        state.meta.version = 1;
+      } else {
+        // Fresh install: already on v2 defaults
+        state.meta.version = 2;
+        await db.setMeta('version', 2);
+      }
+
       const savedAlerts = await db.getMeta('shownAlerts', {});
       if (savedAlerts) state.meta.shownAlerts = savedAlerts;
       const lastBackup = await db.getMeta('lastBackup', null);
@@ -5374,6 +6578,9 @@
       // 6. Load Transactions
       const txs = await db.getAllTransactions();
       state.transactions = Array.isArray(txs) ? txs : [];
+
+      // 6b. Run schema migration if upgrading from v1
+      await migrateDataIfNeeded();
 
       // 7. Apply Theme
       applyTheme(state.settings.theme || 'auto');
