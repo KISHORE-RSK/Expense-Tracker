@@ -2855,6 +2855,7 @@
       { id: 'exp_responsibilities', name: 'Responsibilities', type: 'expense', color: '#5C6BC0', icon: '📋' },
       { id: 'exp_health', name: 'Health', type: 'expense', color: '#1ABC9C', icon: '💊' },
       { id: 'exp_rent', name: 'Rent', type: 'expense', color: '#8E44AD', icon: '🏠' },
+      { id: 'exp_bills', name: 'Bills', type: 'expense', color: '#2980B9', icon: '🧾' },
       { id: 'exp_other', name: 'Others', type: 'expense', color: '#7F8C8D', icon: '📌' },
       // Income Categories
       { id: 'inc_salary', name: 'Salary/Stipend', type: 'income', color: '#27AE60', icon: '💰' },
@@ -2875,6 +2876,7 @@
       'exp_responsibilities',
       'exp_health',
       'exp_rent',
+      'exp_bills',
       'exp_other'
     ]);
     const DAILY_AVG_EXCLUDED_NAMES = new Set([
@@ -2882,6 +2884,8 @@
       'responsibities',
       'health',
       'rent',
+      'bills',
+      'bill',
       'other',
       'others'
     ]);
@@ -2947,7 +2951,7 @@
         }
       },
       meta: {
-        version: 2,
+        version: 3,
         lastBackup: null,
         shownAlerts: {} // key: `${yearMonth}_${categoryId}_${threshold}` -> true
       }
@@ -5665,7 +5669,7 @@
     async function exportBackupJSON() {
       haptic();
       const backupData = {
-        version: 2,
+        version: 3,
         exportedAt: new Date().toISOString(),
         settings: state.settings,
         categories: state.categories,
@@ -5898,7 +5902,7 @@
           lastPaymentMethod: 'cash',
           lastCategoryId: null
         };
-        state.meta = { version: 2, lastBackup: null, shownAlerts: {} };
+        state.meta = { version: 3, lastBackup: null, shownAlerts: {} };
 
         await db.setSetting('categories', state.categories);
         await db.setSetting('budgets', state.budgets);
@@ -5906,7 +5910,7 @@
         await db.setSetting('debts', state.debts);
         await db.setSetting('notes', state.notes);
         await db.setSetting('settings', state.settings);
-        await db.setMeta('version', 2);
+        await db.setMeta('version', 3);
         await db.setMeta('shownAlerts', {});
         await db.setMeta('lastBackup', null);
 
@@ -6462,49 +6466,69 @@
        18. SCHEMA MIGRATION & APPLICATION BOOTSTRAP
        ======================================================================== */
     async function migrateDataIfNeeded() {
-      const currentVersion = Number(state.meta.version || 1);
-      if (currentVersion >= 2) return;
+      let currentVersion = Number(state.meta.version || 1);
+      if (currentVersion >= 3) return;
 
-      // 1. Remap legacy 'exp_bills' transactions to 'exp_utilities'
-      let txChanged = false;
-      for (const tx of state.transactions) {
-        if (tx.categoryId === 'exp_bills') {
-          tx.categoryId = 'exp_utilities';
-          await db.putTransaction(tx);
-          txChanged = true;
+      if (currentVersion < 2) {
+        // 1. Remap legacy v1 'exp_bills' ("Bills & Utilities") transactions to 'exp_utilities'
+        let txChanged = false;
+        for (const tx of state.transactions) {
+          if (tx.categoryId === 'exp_bills') {
+            tx.categoryId = 'exp_utilities';
+            await db.putTransaction(tx);
+            txChanged = true;
+          }
+        }
+
+        // 2. Check if legacy 'exp_education' actually has transactions
+        const hasEduTxs = state.transactions.some(t => t.categoryId === 'exp_education');
+
+        // 3. Build updated categories preserving any custom categories created by the user
+        const defaultIds = new Set(DEFAULT_CATEGORIES.map(c => c.id));
+        const legacyHandledIds = new Set(['exp_bills', 'exp_education']);
+        const customCats = (state.categories || []).filter(c => !defaultIds.has(c.id) && !legacyHandledIds.has(c.id));
+
+        const migratedCategories = [...DEFAULT_CATEGORIES];
+        if (hasEduTxs) {
+          const eduCat = (state.categories || []).find(c => c.id === 'exp_education') ||
+            { id: 'exp_education', name: 'Education', type: 'expense', color: '#2ECC71', icon: '📚' };
+          migratedCategories.push(eduCat);
+        }
+        migratedCategories.push(...customCats);
+        state.categories = migratedCategories;
+
+        // 4. Update lastPaymentMethod if it was legacy 'card' or 'bank'
+        if (!PAYMENT_METHODS.some(m => m.id === state.settings.lastPaymentMethod)) {
+          state.settings.lastPaymentMethod = 'upi';
+          await db.setSetting('settings', state.settings);
+        }
+
+        currentVersion = 2;
+        if (txChanged) {
+          console.log('[Migration] Migrated v1 transactions and categories to v2.');
         }
       }
 
-      // 2. Check if legacy 'exp_education' actually has transactions
-      const hasEduTxs = state.transactions.some(t => t.categoryId === 'exp_education');
-
-      // 3. Build updated categories preserving any custom categories created by the user
-      const defaultIds = new Set(DEFAULT_CATEGORIES.map(c => c.id));
-      const legacyHandledIds = new Set(['exp_bills', 'exp_education']);
-      const customCats = (state.categories || []).filter(c => !defaultIds.has(c.id) && !legacyHandledIds.has(c.id));
-
-      const migratedCategories = [...DEFAULT_CATEGORIES];
-      if (hasEduTxs) {
-        const eduCat = (state.categories || []).find(c => c.id === 'exp_education') ||
-          { id: 'exp_education', name: 'Education', type: 'expense', color: '#2ECC71', icon: '📚' };
-        migratedCategories.push(eduCat);
-      }
-      migratedCategories.push(...customCats);
-      state.categories = migratedCategories;
-
-      // 4. Update lastPaymentMethod if it was legacy 'card' or 'bank'
-      if (!PAYMENT_METHODS.some(m => m.id === state.settings.lastPaymentMethod)) {
-        state.settings.lastPaymentMethod = 'upi';
-        await db.setSetting('settings', state.settings);
+      if (currentVersion < 3) {
+        // Ensure 'Bills' category exists (excluded from Daily Avg Spend)
+        const hasBills = (state.categories || []).some(
+          c => c.id === 'exp_bills' || (c.type === 'expense' && (c.name || '').trim().toLowerCase() === 'bills')
+        );
+        if (!hasBills) {
+          const billsCat = { id: 'exp_bills', name: 'Bills', type: 'expense', color: '#2980B9', icon: '🧾' };
+          const otherIdx = state.categories.findIndex(c => c.id === 'exp_other');
+          if (otherIdx !== -1) {
+            state.categories.splice(otherIdx, 0, billsCat);
+          } else {
+            state.categories.push(billsCat);
+          }
+        }
+        currentVersion = 3;
       }
 
-      state.meta.version = 2;
+      state.meta.version = 3;
       await db.setSetting('categories', state.categories);
-      await db.setMeta('version', 2);
-
-      if (txChanged) {
-        console.log('[Migration] Migrated v1 transactions and categories to v2.');
-      }
+      await db.setMeta('version', 3);
     }
 
     async function initApp() {
@@ -6565,9 +6589,9 @@
         // Existing v1 install before version key was saved in meta
         state.meta.version = 1;
       } else {
-        // Fresh install: already on v2 defaults
-        state.meta.version = 2;
-        await db.setMeta('version', 2);
+        // Fresh install: already on v3 defaults
+        state.meta.version = 3;
+        await db.setMeta('version', 3);
       }
 
       const savedAlerts = await db.getMeta('shownAlerts', {});

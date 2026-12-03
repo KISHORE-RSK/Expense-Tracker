@@ -3,7 +3,7 @@
  * 
  * Shared Design Tokens & Configuration:
  * - App Name: Expense Tracker (Short Name: Spendly)
- * - Cache Name: expense-tracker-v2
+ * - Cache Name: expense-tracker-v3
  * - Primary: #2F5D8A, Accent Teal: #3AA6A0
  * - Income Green: #2E9E6B, Expense Coral: #D9534F, Warning Amber: #D9A441
  * - All paths are relative to ensure portability across subdirectories (e.g. GitHub Pages)
@@ -13,7 +13,7 @@
 // 1. CACHE CONFIGURATION & PRECACHE ASSETS
 // ============================================================================
 
-const CACHE_NAME = 'expense-tracker-v2';
+const CACHE_NAME = 'expense-tracker-v3';
 
 /**
  * List of essential core assets to precache during service worker installation.
